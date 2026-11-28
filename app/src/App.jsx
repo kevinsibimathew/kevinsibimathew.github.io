@@ -7,7 +7,7 @@ import SpotlightCard from './rb/SpotlightCard.jsx';
 import GlareHover from './rb/GlareHover.jsx';
 import Magnet from './rb/Magnet.jsx';
 import AnimatedContent from './rb/AnimatedContent.jsx';
-import PillNav from './rb/PillNav.jsx';
+import StaggeredMenu from './rb/StaggeredMenu.jsx';
 const DotGrid = lazy(() => import('./rb/DotGrid.jsx'));
 
 const { projects: P, dims: DIMS, certs: CERTS, flag: FLAG, caseExtra: CASE_EXTRA, labelled } = data;
@@ -98,36 +98,45 @@ const ThemeToggle = () => {
   );
 };
 
-/* ---------- navigation (React Bits PillNav) ---------- */
+const useAccent = () => {
+  const [accent, setAccent] = useState(ACCENT);
+  useEffect(() => {
+    const read = () => setAccent(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || ACCENT);
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+  return accent;
+};
+
+/* ---------- navigation (React Bits StaggeredMenu) ---------- */
 const Nav = ({ home }) => {
   const base = home ? '' : `${R}index.html`;
+  const accent = useAccent();
   const items = [
-    { label: 'Work', href: `${base}#work` },
-    { label: 'Index', href: `${base}#index` },
-    { label: 'Profile', href: `${base}#profile` },
-    { label: 'Contact', href: `${base}#contact` }
+    { label: 'Selected work', ariaLabel: 'Selected work', link: `${base}#work` },
+    { label: 'Project index', ariaLabel: 'Project index', link: `${base}#index` },
+    { label: 'Profile', ariaLabel: 'Profile', link: `${base}#profile` },
+    { label: 'Certificates', ariaLabel: 'Certificates', link: `${base}#certificates` },
+    { label: 'Contact', ariaLabel: 'Contact', link: `${base}#contact` }
   ];
-  const [active, setActive] = useState(undefined);
-  useEffect(() => {
-    if (!home) return;
-    const ids = ['top', 'work', 'index', 'more', 'profile', 'certificates', 'contact'];
-    const map = { top: '', more: '#index', certificates: '#profile' };
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id in map ? map[e.target.id] : `#${e.target.id}`); }), { rootMargin: '-45% 0px -50% 0px' });
-    ids.forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
-    return () => io.disconnect();
-  }, [home]);
-  return (
-    <header className="nav rb-nav">
+  const links = [
+    { label: 'Email', link: `mailto:${EMAIL}` },
+    { label: 'CV (PDF)', link: `${R}Kevin_Sibi_Mathew_CV.pdf`, external: true }
+  ];
+  return (<>
+    <header className="nav">
       <div className="wrap">
         <a className="brand" href={`${R}index.html#top`} aria-label="Kevin Sibi Mathew, home"><span className="brand-mark" aria-hidden="true">KM</span><span>Kevin Sibi Mathew</span></a>
-        <div className="nav-right">
-          <ThemeToggle />
-          <PillNav items={items} activeHref={active ?? ''} defaultActiveIndex={-1} theme="dark" surface="glass" size="sm" layout="split" indicator="dot"
-            highlightColor={ACCENT} highlightTextColor="#1b1d22" textColor="var(--text-2)" barColor="var(--surface)" intro={false} ariaLabel="Main" />
-        </div>
+        <div className="nav-right"><ThemeToggle /><span className="sm-slot" aria-hidden="true" /></div>
       </div>
     </header>
-  );
+    <StaggeredMenu isFixed position="right" items={items} socialItems={links} socialsTitle="Get in touch"
+      displaySocials displayItemNumbering colors={['var(--elevated)', accent]} accentColor={accent}
+      menuButtonColor="var(--text)" openMenuButtonColor="var(--text)" changeMenuColorOnOpen={false}
+      className="site-menu" />
+  </>);
 };
 
 /* ---------- home sections ---------- */
@@ -163,18 +172,6 @@ const Plate = () => {
 
 /* Hero name: React Bits TechText, one canvas per line so both lines share one size.
    The server renders plain text; the canvases take over after hydration. */
-const useAccent = () => {
-  const [accent, setAccent] = useState(ACCENT);
-  useEffect(() => {
-    const read = () => setAccent(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || ACCENT);
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => mo.disconnect();
-  }, []);
-  return accent;
-};
-
 const HeroTitle = () => {
   const [mounted, setMounted] = useState(false);
   const accent = useAccent();

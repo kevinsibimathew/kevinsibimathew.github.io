@@ -10,9 +10,6 @@
 .featured > .case-spot:not(:first-child) .body{padding:24px 24px 28px;justify-content:flex-start}
 @media (max-width:900px){.featured > .case-spot,.featured > .case-spot:first-child{grid-column:span 12}.featured > .case-spot:first-child > .case-card{grid-template-columns:minmax(0,1fr)}.featured > .case-spot:first-child .ph{min-height:0;aspect-ratio:16/10}}
 
-/* PillNav */
-.rb-nav .pill-nav{--pn-font:.9375rem;font-family:var(--font-body,inherit);font-weight:500}
-.rb-nav .nav-right{gap:10px}
 
 /* GlareHover frames the certificate sheets */
 .cert .glare-hover{display:block;width:100%;border:0}
@@ -29,14 +26,6 @@
 /* DecryptedText inherits the mono sheet number style */
 .index .no span{font:inherit;color:inherit}
 .sr-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.rb-nav .pill-nav{
-  --pn-surface:color-mix(in oklch,var(--surface) 80%,transparent)!important;--pn-solid:var(--surface)!important;
-  --pn-edge:var(--border)!important;--pn-rim:transparent!important;--pn-shadow:none!important;
-  --pn-text:var(--text-2)!important;--pn-strong:var(--text)!important;
-  --pn-pill:var(--accent)!important;--pn-pill-ink:#16181c!important;--pn-pill-shadow:none!important;
-  --pn-dot:var(--accent)!important;--pn-ring:var(--accent)!important;--pn-row-hover:color-mix(in oklch,var(--text) 6%,transparent)!important;
-  --pn-tile:transparent!important;--pn-tile-rim:none!important}
-.rb-nav{overflow-x:clip}
 .figs b span,.specs b span{font:inherit;color:inherit;letter-spacing:inherit;margin:0;display:inline}
 /* hide the server-rendered name for the first frames so BlurText can take over without a flash; shown anyway after 1.2 s if scripts fail */
 .js .hero-pre{opacity:0;animation:heroShow 0s linear 1.2s forwards}
@@ -52,3 +41,32 @@ figure.case-cover{margin-left:0;margin-right:0}
 .tech-hero .tech-text{touch-action:pan-y;letter-spacing:normal}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hero{overflow-x:clip}
+
+/* StaggeredMenu: fixed layer above the sticky nav. Its header is laid over the nav bar and
+   lined up with the page wrap, so the toggle sits where the nav's empty slot is. */
+.site-menu.staggered-menu-wrapper{z-index:60;width:100%;height:100dvh}
+.site-menu .staggered-menu-header{left:0;right:0;margin:0 auto;max-width:var(--max);height:var(--nav-h);padding:0 var(--gutter)}
+.nav .sm-slot{display:block;width:104px;height:44px}
+.site-menu .sm-toggle{min-height:44px;min-width:104px;justify-content:center;gap:10px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r);background:color-mix(in oklch,var(--bg) 82%,transparent);font:500 .9375rem/1 var(--body,inherit);transition:border-color 150ms ease,transform 140ms var(--ease-out)}
+.site-menu .sm-toggle:active{transform:scale(.97)}
+@media (hover:hover){.site-menu .sm-toggle:hover{border-color:var(--text-2)}}
+.site-menu .sm-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.site-menu .sm-icon{width:12px;height:12px;flex-basis:12px}
+.site-menu .sm-icon-line{height:1.5px}
+.site-menu .staggered-menu-panel,.site-menu .sm-prelayers{width:clamp(320px,36vw,480px)}
+.site-menu .staggered-menu-panel{background:var(--bg);border-left:1px solid var(--border);padding:calc(var(--nav-h) + clamp(32px,6vh,64px)) clamp(24px,3vw,44px) 32px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-menu .sm-panel-list{gap:.4rem}
+.site-menu .sm-panel-item{color:var(--text);font-family:var(--display);font-weight:650;font-size:clamp(2rem,3.4vw,2.75rem);letter-spacing:-.03em;text-transform:none;line-height:1.08;padding:.1em 2.6em .1em 0}
+.site-menu .sm-panel-item:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.site-menu .sm-panel-list[data-numbering] .sm-panel-item::after{font-family:var(--mono);font-size:12px;top:.55em;right:0;color:var(--accent)}
+.site-menu .sm-socials{border-top:1px solid var(--border);padding-top:20px;gap:10px}
+.site-menu .sm-socials-title{font-family:var(--mono);font-size:.8125rem;font-weight:500;color:var(--muted)}
+.site-menu .sm-socials-link{color:var(--text);font-size:1.0625rem;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:1024px){.site-menu .staggered-menu-panel,.site-menu .sm-prelayers{width:100%;border-left:0}}
+@media (max-width:420px){.nav .sm-slot,.site-menu .sm-toggle{min-width:96px;width:96px}}
+/* sheet numbers lead each menu item, as in the project index */
+.site-menu .sm-panel-item{display:flex;align-items:baseline;gap:16px;padding-right:0}
+.site-menu .sm-panel-list[data-numbering] .sm-panel-item::after{position:static;order:-1;flex:0 0 auto;min-width:2ch;transform:translateY(-.9em)}
+/* a light scrim over the page while the panel is open */
+.site-menu.staggered-menu-wrapper::before{content:"";position:absolute;inset:0;background:oklch(0.1 0.01 260 / .45);opacity:0;transition:opacity 300ms var(--ease-out);pointer-events:none}
+.site-menu.staggered-menu-wrapper[data-open]::before{opacity:1}
