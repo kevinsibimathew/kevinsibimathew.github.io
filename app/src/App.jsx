@@ -8,11 +8,14 @@ import GlareHover from './rb/GlareHover.jsx';
 import Magnet from './rb/Magnet.jsx';
 import AnimatedContent from './rb/AnimatedContent.jsx';
 import StaggeredMenu from './rb/StaggeredMenu.jsx';
+import TargetCursor from './rb/TargetCursor.jsx';
 const DotGrid = lazy(() => import('./rb/DotGrid.jsx'));
 
 const { projects: P, dims: DIMS, certs: CERTS, flag: FLAG, caseExtra: CASE_EXTRA, labelled } = data;
 const LABELLED = new Set(labelled);
 const EMAIL = 'Kevinspmathew@gmail.com';
+/* Elements the TargetCursor brackets lock onto: everything clickable, nothing decorative */
+const CURSOR_TARGETS = '.btn, .theme-btn, .sm-toggle, .sm-panel-item, .sm-socials-link, .brand, .case-card, .index a, .link, .back, .next a, .email, .foot a, video';
 const ACCENT = '#f08a3c';
 const byId = Object.fromEntries(P.map((p, i) => [p.id, { ...p, i }]));
 /* path prefix to the site root: '' on the home page, '../' on case pages, '/' on the 404 page */
@@ -76,7 +79,7 @@ const CopyBtn = ({ primary = false, id }) => {
     clearTimeout(t.current); t.current = setTimeout(() => setDone(false), 1800);
   };
   return (<>
-    <button className={`btn ${primary ? 'btn-primary' : 'btn-ghost'} copy-btn`} type="button" onClick={go} data-state={done ? 'done' : undefined} aria-describedby={id}>
+    <button className={`btn ${primary ? 'btn-primary' : 'btn-ghost'} copy-btn`} data-cursor-label={EMAIL} type="button" onClick={go} data-state={done ? 'done' : undefined} aria-describedby={id}>
       <Copy /><span>{done ? 'Copied' : 'Copy email'}</span>
     </button>
     <p className="toast" id={id} role="status" aria-live="polite">{msg}</p>
@@ -204,7 +207,7 @@ const Hero = () => (
         <p className="muted">Final-year B.Tech, SRM Institute of Science and Technology, Chennai. Applying for graduate study in mechanical design and manufacturing.</p>
         <div className="actions">
           <Magnet padding={40} magnetStrength={6} maxOffset={6} wrapperClassName="mag">
-            <a className="btn btn-primary" href={`${R}Kevin_Sibi_Mathew_CV.pdf`} target="_blank" rel="noopener"><Down />Download CV</a>
+            <a className="btn btn-primary" data-cursor-label="PDF · 54 KB" href={`${R}Kevin_Sibi_Mathew_CV.pdf`} target="_blank" rel="noopener"><Down />Download CV</a>
           </Magnet>
           <CopyBtn id="copy-msg-hero" />
         </div>
@@ -229,7 +232,7 @@ const Work = () => (
         const p = byId[pid]; const f0 = p.figs[0];
         return (
           <SpotlightCard key={pid} className="case-spot" spotlightColor="rgba(240, 138, 60, 0.18)" intensity={0.18} spotlightSize={320} borderGlow={0.5} theme="dark">
-            <a className="case-card" href={`${R}projects/${pid}.html`} style={{ viewTransitionName: `vt-${pid}` }}>
+            <a className="case-card" data-cursor-label="Read case study" href={`${R}projects/${pid}.html`} style={{ viewTransitionName: `vt-${pid}` }}>
               <div className="ph"><Img name={f0[0]} alt={f0[1]} cls={f0[2].includes('contain') ? 'fit' : ''} /></div>
               <div className="body">
                 <div className="meta mono"><span>{num(p.i)}</span><span>{p.area}</span><span>{p.year}</span></div>
@@ -270,7 +273,7 @@ const Index = () => {
           const href = FLAG.includes(p.id) ? `${R}projects/${p.id}.html` : `#${p.id}`;
           const pk = p.figs.find(f => f[2] !== 'video');
           return (
-            <tr key={p.id}><td><a href={href} data-peek={pk ? `${R}assets/img/${pk[0]}.webp` : undefined}>
+            <tr key={p.id}><td><a href={href} data-cursor-label={FLAG.includes(p.id) ? 'Open case study' : 'Jump to sheet'} data-peek={pk ? `${R}assets/img/${pk[0]}.webp` : undefined}>
               <span className="no"><DecryptedText text={num(i)} animateOn="view" sequential speed={40} characters="0123456789" useOriginalCharsOnly={false} /></span>
               <span className="ti">{p.title}</span><span className="ar">{p.area}</span><span className="yr">{p.year}</span>
               <span className="ar-r" aria-hidden="true"><Arrow /></span>
@@ -471,5 +474,7 @@ export default function App({ page, root = '' }) {
       {FLAG.includes(page) && <Case pid={page} />}
     </main>
     <Footer />
+    <TargetCursor targetSelector={CURSOR_TARGETS} cursorColor="#ffffff" blendMode="difference" spinDuration={4}
+      hoverDuration={0.18} size={30} cornerSize={9} thickness={2} padding={6} dotSize={4} parallaxOn showLabel clickEffect />
   </>);
 }

@@ -70,3 +70,6 @@ figure.case-cover{margin-left:0;margin-right:0}
 /* a light scrim over the page while the panel is open */
 .site-menu.staggered-menu-wrapper::before{content:"";position:absolute;inset:0;background:oklch(0.1 0.01 260 / .45);opacity:0;transition:opacity 300ms var(--ease-out);pointer-events:none}
 .site-menu.staggered-menu-wrapper[data-open]::before{opacity:1}
+
+/* TargetCursor: labels in the site mono, like the drawing callouts */
+.target-cursor__label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em}
