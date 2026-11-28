@@ -14,8 +14,22 @@ const DotGrid = lazy(() => import('./rb/DotGrid.jsx'));
 const { projects: P, dims: DIMS, certs: CERTS, flag: FLAG, caseExtra: CASE_EXTRA, labelled } = data;
 const LABELLED = new Set(labelled);
 const EMAIL = 'Kevinspmathew@gmail.com';
-/* Elements the TargetCursor brackets lock onto: everything clickable, nothing decorative */
-const CURSOR_TARGETS = '.btn, .theme-btn, .sm-toggle, .sm-panel-item, .sm-socials-link, .brand, .case-card, .index a, .link, .back, .next a, .email, .foot a, video';
+/* Elements the TargetCursor brackets lock onto. The innermost match wins, so a figure inside a
+   section frames the figure, a stat frames its own cell, and so on down the page. */
+const CURSOR_TARGETS = [
+  // controls and links
+  '.btn', '.theme-btn', '.sm-toggle', '.sm-panel-item', '.sm-socials-link', '.sm-socials-title', '.brand',
+  '.case-card', '.index a', '.index thead th', '.link', '.back', '.next a', '.email', '.foot a', '.foot span', 'video',
+  // hero
+  '.kicker', '.tech-line', '.t-hero', '.hero .role', '.hero-side > p', '.plate .callout', '.plate', '.plate-note > span', '.figs > div',
+  // section heads and sheets
+  '.sec-head h2', '.sec-head p', '.sheet h3', '.sheet .lede', '.specs > div', '.tb',
+  '.gal figure', '.chart', '.bars .bar', '.flow > span', '.blocks > div:not(.gal)',
+  // case studies
+  '.case-top .lede', '.case-cover', '.case-body h2', '.case-body .txt > p', '.case-figs figure',
+  // profile, certificates, contact, 404
+  '.col-h', '.cols3 li', '.cert .glare-hover', '.cert figcaption', '.contact h2', '.contact .lede', '.lost h1', '.lost .lede'
+].join(', ');
 const ACCENT = '#f08a3c';
 const byId = Object.fromEntries(P.map((p, i) => [p.id, { ...p, i }]));
 /* path prefix to the site root: '' on the home page, '../' on case pages, '/' on the 404 page */
