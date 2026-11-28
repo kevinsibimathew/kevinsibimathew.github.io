@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Sibi Mathew</title>
+<meta name="description" content="Kevin Sibi Mathew, mechanical engineering student at SRM IST: mechanism design, manufacturing and robotics projects, including Team RUDRA rover hardware, a cycloidal gearbox and PLA gyroid research.">
+<meta property="og:title" content="Kevin Sibi Mathew · Engineering portfolio">
+<meta property="og:description" content="Mechanism design, manufacturing and robotics projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1a45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1a45'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23e3b743'%3EKM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+/* COLOUR NOTE one fixed palette in both themes: dark royal blue ground, white ink, gold for figures, links and rules
+   VOICE everyday-professional: an engineer's own site, calm and exact
+   IDEA a drawing set: a ruled sheet register up front, each project a sheet with its title block
+   PICTURE the RUDRA rover in the field, full width, then each project's figures large
+   COLOUR white sheet, charcoal ink, one signal orange for figures; night is graphite with the same orange
+   TYPE IBM Plex Sans throughout, Plex Mono only for figure captions and units
+   LAYOUT laptop: name and figures across the top, photo band, register table; phone: everything stacks, photo stays in first screen */
+:root{color-scheme:dark;--bg:#0b1a45;--alt:#10235a;--ink:#f2f4fa;--mute:#b9c3dc;--rule:#2a3d78;--acc:#e3b743;--teal:#f0cd6b;--gold:#d4a52a;--sheet:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:#ffffff}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+nav{border-top:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .me{font-weight:700;color:var(--ink);text-decoration:none;font-size:17px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:500;display:inline-block;padding:8px 0}
+nav ul a:hover{color:var(--acc)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.role{font-size:clamp(19px,2vw,23px);font-weight:500;margin-top:10px}
+.intro{margin-top:18px;max-width:62ch;font-size:17px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--gold);color:#0b1a45 !important;font-weight:600;text-decoration:none;font-size:16px !important}
+.btn:hover{background:#f0cd6b}
+.links{align-items:center;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-weight:500}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--gold)}
+.hl div{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.hl div:nth-child(odd){border-right:1px solid var(--rule)}
+.hl div:nth-child(even){padding-left:16px}
+.hl b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;color:var(--acc);white-space:nowrap}
+.hl span{font-size:14px;color:var(--mute)}
+.photo{margin:clamp(28px,4vw,48px) 0 0}
+.photo img{width:100%;height:clamp(240px,42vw,520px);object-fit:cover}
+figcaption{font:13px/1.4 'IBM Plex Mono',monospace;color:var(--mute);margin-top:8px}
+.reg-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.reg-h h2,.prof h2,.contact h2{font-size:clamp(30px,3.6vw,44px)}
+.reg-h p{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:10px 14px 10px 0;border-bottom:2px solid var(--acc)}
+td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child a{font-weight:600;color:var(--ink);text-decoration:none}
+td:first-child a:hover{color:var(--acc);text-decoration:underline}
+.nw{white-space:nowrap}
+.stat{display:inline-flex;align-items:baseline;gap:7px;font-weight:500}
+.stat::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;transform:translateY(-1px)}
+.stat.built{color:#7ed3a2}
+.stat.research{color:#8cc4ff}
+.stat.sim{color:#c9d2e6}
+.stat.design{color:#f2a96a}
+.reg-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px}
+.ph-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;padding-bottom:22px;border-bottom:3px solid var(--gold)}
+.ph-head h2{font-size:clamp(28px,3.4vw,42px)}
+.lede{margin-top:12px;font-size:17px;max-width:62ch;color:var(--mute)}
+.tb{margin:0;border:1px solid var(--rule);border-top:4px solid var(--gold);display:grid}
+.tb div{display:grid;grid-template-columns:5.5em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.tb div:last-child{border-bottom:0}
+.tb dt{font-size:13px;color:var(--mute);padding:8px 10px;border-right:1px solid var(--rule)}
+.tb dd{margin:0;padding:8px 10px;font-size:14px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin:22px 0 28px}
+.st{padding:4px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.st:last-child{border-right:0}
+.st b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;color:var(--acc);white-space:nowrap}
+.st span{font-size:14px;color:var(--mute)}
+.body{display:flex;flex-direction:column;gap:clamp(20px,3vw,34px)}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.f{margin:0;display:flex;flex-direction:column}
+.ph{background:var(--sheet);border:1px solid var(--rule);overflow:hidden;height:clamp(200px,22vw,300px)}
+.gal.n2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.gal.n2 .ph{height:clamp(220px,30vw,380px)}
+.gal.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal.n4 .ph{height:clamp(180px,17vw,250px)}
+.gal.n5 .f:first-child{grid-column:span 2}
+.gal.n6 .ph{height:clamp(180px,18vw,250px)}
+.gal.tall .ph{height:clamp(320px,36vw,480px)}
+.gal.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gal.six .ph{height:clamp(260px,27vw,380px)}
+.body:has(.gal.n1){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.gal.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.gal.n1 .ph{height:auto;flex:1 1 auto;min-height:260px}
+.ph img,.ph video{width:100%;height:100%;display:block}
+.contain video{object-fit:contain;background:#000}
+.cover img{object-fit:cover}
+.contain img{object-fit:contain;padding:6px}
+.grey .ph{background:#7a88a0}
+.grey img{padding:0}
+.txt{columns:3 280px;column-gap:40px}
+.txt>*{break-inside:avoid;margin-bottom:22px}
+.txt>*:last-child{margin-bottom:0}
+.body:has(.gal.n1) .txt{columns:auto}
+.blk h3{font-size:17px;font-weight:600;letter-spacing:0;margin-bottom:6px}
+.blk p{max-width:62ch}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{border:1px solid var(--gold);padding:6px 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.flow i{font-style:normal;color:var(--gold);font-weight:700}
+.fig{position:relative;min-height:240px;background:var(--bg);border:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px 'IBM Plex Mono',monospace;fill:var(--mute)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bl{font-size:14px;color:var(--mute)}
+.br{display:grid;grid-template-columns:5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.br b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bt{height:12px;background:var(--alt);border:1px solid var(--rule)}
+.alt .bt{background:var(--bg)}
+.bt div{height:100%;background:var(--gold)}
+.top{display:inline-block;margin-top:28px;font-size:14px;padding:6px 0}
+.prof-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:24px}
+.prof h3{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--gold);margin-bottom:10px}
+.prof ul{list-style:none;margin:0;padding:0}
+.prof li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.prof li small{display:block;color:var(--mute);font-size:14px}
+.ch{font-size:clamp(30px,3.6vw,44px);margin-bottom:24px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cert{margin:0;display:flex;flex-direction:column;gap:10px}
+.cert img{width:100%;aspect-ratio:1100/778;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.cert figcaption{font:14px/1.45 'IBM Plex Sans',sans-serif;color:var(--mute);margin:0}
+.cert b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:3px}
+@media(max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.certs{grid-template-columns:minmax(0,1fr)}}
+.contact{background:#071233;color:#ffffff;border-top:4px solid var(--gold)}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.contact p{color:#b9c3dc;margin-top:10px;max-width:56ch}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.contact a{color:#f3cd5a;font-size:clamp(19px,2.4vw,26px);font-weight:600;overflow-wrap:anywhere}
+.contact a:hover{color:#ffffff}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:900px){.hero-g,.ph-head{grid-template-columns:minmax(0,1fr)}.prof-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.gal,.gal.n4,.gal.tall{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .ph,.gal.n2 .ph,.gal.n4 .ph,.gal.n6 .ph{height:auto;aspect-ratio:4/3}.gal.n2,.gal.n1{grid-template-columns:minmax(0,1fr)}.gal.n5 .f:first-child,.gal.tall .f:first-child{grid-column:1/-1}.gal.tall .ph{height:auto;aspect-ratio:3/4}.gal.tall .f:first-child .ph{aspect-ratio:9/16;max-height:70vh}.body:has(.gal.n1){display:flex}.gal.n1 .ph{aspect-ratio:4/3;flex:none;min-height:0}}
+@media(max-width:600px){.prof-g,.body:not(:has(.gal)) .txt{grid-template-columns:minmax(0,1fr)}.gal{gap:10px}.st{border-right:0;margin-right:0;padding:8px 0;border-bottom:1px solid var(--rule)}.stats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child){font-size:14px;color:var(--mute)}.hl b,.st b{white-space:normal}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a class="me" href="#top">Kevin Sibi Mathew</a><ul><li><a href="#projects">Projects</a></li><li><a href="#profile">Profile</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<header class="band hero" id="top">
+<div class="wrap">
+<div class="hero-g">
+<div>
+<h1>Kevin Sibi Mathew</h1>
+<p class="role">Mechanical engineer: mechanism design, manufacturing and robotics</p>
+<p class="intro">Final-year B.Tech student in mechanical engineering at SRM Institute of Science and Technology, Chennai. I design, build and test mechanisms for Team RUDRA’s Mars rover, and study how printed lattice structures carry load.</p>
+<div class="links"><a class="btn" href="Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a href="#projects">See the projects</a><a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a></div>
+</div>
+<div class="hl" aria-label="Highlights">
+<div><b>9.06 / 10</b><span>CGPA, mechanical engineering</span></div>
+<div><b>CSWP</b><span>Certified SolidWorks Professional</span></div>
+<div><b>ICAME 2026</b><span>First-author research presenter</span></div>
+<div><b>3rd · 5th · 4th</b><span>International Rover Challenge 2024–26</span></div>
+</div>
+</div>
+<figure class="photo"><img src="img/rudra-field.jpg" alt="Team RUDRA rover during field testing on rocky ground"><figcaption>Team RUDRA rover during field testing. The team reached the University Rover Challenge 2026 finals.</figcaption></figure>
+</div>
+</header>
+
+<section class="band alt" id="projects">
+<div class="wrap">
+<div class="reg-h"><h2>Project register</h2><p>12 projects, 2023–2026. Select one to jump to its sheet.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Area</th><th>Year</th><th>My role</th></tr></thead><tbody><tr><td><a href="#cycloidal-gearbox">Cycloidal gearbox for a rover manipulator</a></td><td>Mechanical transmission</td><td class="nw">2023–24</td><td>Design, build, test, integration</td></tr><tr><td><a href="#biological-payload">RUDRA biological payload, auger and sample cache</a></td><td>Competition engineering</td><td class="nw">2024–26</td><td>Mechanical design, Biological Subsystems</td></tr><tr><td><a href="#surface-sampler">Surface sampler and sample cache</a></td><td>Competition engineering</td><td class="nw">2025</td><td>Surface sampler and cache design</td></tr><tr><td><a href="#rover-integration">RUDRA robotic arm and mechanical integration</a></td><td>Competition engineering</td><td class="nw">2025–26</td><td>Design, integration, field testing</td></tr><tr><td><a href="#pla-gyroids">PLA gyroid lattices: stiffness and orientation</a></td><td>Experimental mechanics</td><td class="nw">Mar–Apr 2026</td><td>Proposed topic; design, testing, analysis</td></tr><tr><td><a href="#prosthetic-hand">Prosthetic hand with finger adduction–abduction</a></td><td>Biomechanical design</td><td class="nw">Nov 2025</td><td>Individual project, design and FEA</td></tr><tr><td><a href="#spherical-manipulator">Spherical parallel manipulator</a></td><td>Robotics and mechanisms</td><td class="nw">Apr 2025</td><td>Mechanism design, control, prototyping (team of 6)</td></tr><tr><td><a href="#robotic-arms">Articulated robotic arms: two control setups</a></td><td>Robotics and perception</td><td class="nw">2026</td><td>Mechanical, vision, embedded control</td></tr><tr><td><a href="#cartesian-arm">String-driven Cartesian arm</a></td><td>Robotics and mechanisms</td><td class="nw">2026</td><td>Individual project, design and build</td></tr><tr><td><a href="#tesla-turbine">3D-printed Tesla turbine</a></td><td>Fluid machinery</td><td class="nw">2025</td><td>Individual project, design, build and test</td></tr><tr><td><a href="#ssd-cold-plate">SSD cold plate: liquid cooling analysis</a></td><td>Thermal engineering</td><td class="nw">2025–26</td><td>Individual simulation study</td></tr><tr><td><a href="#solar-defects">Solar panel defect detection with YOLOv11</a></td><td>Applied machine learning</td><td class="nw">2026</td><td>ML, evaluation, numerical analysis (team)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band proj" id="cycloidal-gearbox">
+<div class="wrap">
+<header class="ph-head"><div><h2>Cycloidal gearbox for a rover manipulator</h2><p class="lede">A two-stage cycloidal drive for the shoulder and elbow of Team RUDRA’s 1.2 m, 6-DOF arm, deployed on the International Rover Challenge 2024 rover.</p></div><dl class="tb"><div><dt>Area</dt><dd>Mechanical transmission</dd></div><div><dt>Role</dt><dd>Design, build, test, integration</dd></div><div><dt>Tools</dt><dd>SolidWorks · CNC machining · 3D printing</dd></div><div><dt>Year</dt><dd>2023–24</dd></div></dl></header>
+<div class="stats"><div class="st"><b>31:1</b><span>Two-stage reduction</span></div><div class="st"><b>9.32 N·m</b><span>Rated motor torque (95 kgf·cm)</span></div><div class="st"><b>1.2 m</b><span>Manipulator reach</span></div><div class="st"><b>5 kg</b><span>Arm payload</span></div></div>
+<div class="body"><div class="gal n3 "><figure class="f contain"><div class="ph"><img src="img/cyclo-2024.jpg" alt="31:1 two-stage cycloidal drive, exploded (IRC 2024)"></div><figcaption>31:1 two-stage cycloidal drive, exploded (IRC 2024)</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/arm-2024.jpg" alt="IRC 2024 arm on the rover"></div><figcaption>IRC 2024 arm on the rover</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/cyclo-proto.jpg" alt="Earlier 40:1 prototype with drive motor"></div><figcaption>Earlier 40:1 prototype with drive motor</figcaption></figure></div><div class="txt"><div class="blk"><h3>My contribution</h3><p>Developed the cycloidal profile, reduction ratio and torque calculations; performed SolidWorks modelling and material selection; coordinated CNC machining of the cycloidal discs; and assembled the gearbox with metal pins and a 3D-printed housing, refining tolerances.</p></div><div class="blk"><h3>Testing and integration</h3><p>Conducted no-load, load and backlash testing, refined assembly tolerances, and integrated the gearbox into the rover manipulator, where it gave the joints a 0–270° range.</p></div><div class="blk"><h3>Outcome</h3><p>Deployed on the IRC 2024 rover. The 2025 arm moved to belt-driven steppers for simpler assembly and maintenance.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="biological-payload">
+<div class="wrap">
+<header class="ph-head"><div><h2>RUDRA biological payload, auger and sample cache</h2><p class="lede">The soil-sampling arm, auger and sealed cache that collect, split and keep samples for Team RUDRA’s astrobiology missions.</p></div><dl class="tb"><div><dt>Area</dt><dd>Competition engineering</dd></div><div><dt>Role</dt><dd>Mechanical design, Biological Subsystems</dd></div><div><dt>Tools</dt><dd>SolidWorks · 3D printing</dd></div><div><dt>Year</dt><dd>2024–26</dd></div></dl></header>
+<div class="stats"><div class="st"><b>40 cm</b><span>Auger length</span></div><div class="st"><b>4th / 33</b><span>IRC 2026 overall</span></div><div class="st"><b>2025 · 2026</b><span>IRC Special Mission Awards</span></div></div>
+<div class="body"><div class="gal n3 "><figure class="f contain"><div class="ph"><img src="img/soil-arm.jpg" alt="Four-bar soil-sampling arm with auger"></div><figcaption>Four-bar soil-sampling arm with auger</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/science-payload.jpg" alt="Science payload funnels"></div><figcaption>Science payload funnels</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/sample-cache.jpg" alt="Spring-sealed sample cache"></div><figcaption>Spring-sealed sample cache</figcaption></figure></div><div class="txt"><div class="flow" aria-label="Sample path"><span>Auger</span><i aria-hidden="true">→</i><span>Four-bar arm</span><i aria-hidden="true">→</i><span>Turntable</span><i aria-hidden="true">→</i><span>4 funnels</span><i aria-hidden="true">→</i><span>Assays, cache</span></div><div class="blk"><h3>Design problem</h3><p>Acquire soil while keeping the auger vertical on uneven terrain, split it for analysis, and keep a sealed, retrievable sample.</p></div><div class="blk"><h3>Mechanism</h3><p>A linear actuator and four-bar linkage hold the auger upright; a turntable delivers soil to four funnels for spectroscopic and biochemical assays.</p></div><div class="blk"><h3>My contribution</h3><p>Designed the soil auger, four-bar sampling arm and Bio Box mechanisms within the team-developed payload, and a deployable sample cache with a one-way, spring-loaded seal for retention and retrieval.</p></div><div class="blk"><h3>Recognition</h3><p>IRC Special Mission Awards for Reconnaissance and Delivery (2025) and Astrobiology Expedition (2026).</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj" id="surface-sampler">
+<div class="wrap">
+<header class="ph-head"><div><h2>Surface sampler and sample cache</h2><p class="lede">Collecting regolith and rock samples without contamination for Team RUDRA’s European Rover Challenge 2025 science tasks, from a design review report.</p></div><dl class="tb"><div><dt>Area</dt><dd>Competition engineering</dd></div><div><dt>Role</dt><dd>Surface sampler and cache design</dd></div><div><dt>Tools</dt><dd>SolidWorks · 3D printing</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl></header>
+<div class="stats"><div class="st"><b>2</b><span>Self-sealing cache boxes</span></div><div class="st"><b>35 cm</b><span>Subsurface sampling depth</span></div><div class="st"><b>3</b><span>Motors on the subsurface sampler</span></div></div>
+<div class="body"><div class="gal n4 "><figure class="f contain"><div class="ph"><img src="img/erc-scoop.jpg" alt="Lead-screw scoop integrated into the BioArm"></div><figcaption>Lead-screw scoop integrated into the BioArm</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/erc-cache.jpg" alt="Cache box with double spring-loaded doors"></div><figcaption>Cache box with double spring-loaded doors</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/erc-subsurface.jpg" alt="Subsurface sampler with auger and depth scale"></div><figcaption>Subsurface sampler with auger and depth scale</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/erc-soilcam.jpg" alt="Soil-camera feed with YOLOv8 soil classification"></div><figcaption>Soil-camera feed with YOLOv8 soil classification</figcaption></figure></div><div class="txt"><div class="blk"><h3>Task</h3><p>The Surface Sampling sub-task requires regolith and rock samples to be collected, stored without spillage or contamination, and weighed for analysis.</p></div><div class="blk"><h3>Surface sampler</h3><p>A lead-screw-driven scoop on the BioArm lifts both loose regolith and solid rock fragments and deposits them into two dedicated cache boxes.</p></div><div class="blk"><h3>Sample cache</h3><p>3D-printed boxes with double spring-loaded, self-sealing doors prevent spillage and contamination during handling; each has a weighing mechanism to record sample mass.</p></div><div class="blk"><h3>Subsurface sampler (team system)</h3><p>Two DC motors drive the auger’s rotation and vertical feed to 35 cm, and a stepper indexes the disc carrying the cache box, with Raspberry Pi feedback, a depth scale and a pH probe. A base camera with YOLOv8 classifies soil types.</p></div><div class="blk"><h3>My contribution</h3><p>Designed the lead-screw scoop surface sampler and the double spring-loaded cache boxes.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="rover-integration">
+<div class="wrap">
+<header class="ph-head"><div><h2>RUDRA robotic arm and mechanical integration</h2><p class="lede">Packaging and integrating the arm, science payload and electronics on the R25 rover, the only Indian team among the University Rover Challenge 2026 finalists.</p></div><dl class="tb"><div><dt>Area</dt><dd>Competition engineering</dd></div><div><dt>Role</dt><dd>Design, integration, field testing</dd></div><div><dt>Tools</dt><dd>SolidWorks</dd></div><div><dt>Year</dt><dd>2025–26</dd></div></dl></header>
+<div class="stats"><div class="st"><b>38 / 116</b><span>URC 2026 finalists (team)</span></div><div class="st"><b>85.6 / 100</b><span>Team SAR score, URC 2026</span></div><div class="st"><b>8 / 8</b><span>Arm subsystem score</span></div></div>
+<div class="body"><div class="gal n5 "><figure class="f contain"><div class="ph"><img src="img/arm-2025.jpg" alt="6-DOF robotic arm system (2025)"></div><figcaption>6-DOF robotic arm system (2025)</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/wrist-2025.jpg" alt="Belt-driven bevel-differential wrist"></div><figcaption>Belt-driven bevel-differential wrist</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/gripper-2025.jpg" alt="Lead-screw gripper"></div><figcaption>Lead-screw gripper</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/r25-cad.jpg" alt="R25 rover CAD with the arm mounted"></div><figcaption>R25 rover CAD with the arm mounted</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/field-test2.jpg" alt="Field testing"></div><figcaption>Field testing</figcaption></figure></div><div class="txt"><div class="blk"><h3>Rover</h3><p>Independent four-wheel drive with adaptive suspension; ball-screw actuators vary ground clearance from 60 to 300 mm.</p></div><div class="blk"><h3>Arm and actuation</h3><p>6-DOF arm with belt-driven steppers, worm-geared shoulder and elbow, a bevel-differential wrist and a lead-screw gripper with TPU claws.</p></div><div class="blk"><h3>My contribution</h3><p>Designed mechanical mounts and subsystem packaging, assembled the robotic arm, integrated scientific payloads and electrical components, and coordinated cable routing and mechanical–electrical interfaces.</p></div><div class="blk"><h3>Testing and refinement</h3><p>Field testing, subsystem troubleshooting and iterative design changes to improve integration and operational reliability.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj" id="pla-gyroids">
+<div class="wrap">
+<header class="ph-head"><div><h2>PLA gyroid lattices: stiffness and orientation</h2><p class="lede">How relative density and build orientation govern the compressive stiffness of fused filament fabrication (FFF) gyroids, tested against the Gibson–Ashby model. Presented at ICAME 2026 as first author.</p></div><dl class="tb"><div><dt>Area</dt><dd>Experimental mechanics</dd></div><div><dt>Role</dt><dd>Proposed topic; design, testing, analysis</dd></div><div><dt>Tools</dt><dd>nTop · Bambu Lab A1 · Shimadzu UTM · Python</dd></div><div><dt>Year</dt><dd>Mar–Apr 2026</dd></div></dl></header>
+<div class="stats"><div class="st"><b>428.9 MPa</b><span>Perpendicular modulus, ρ*/ρs ≈ 0.59</span></div><div class="st"><b>181.1 MPa</b><span>Parallel modulus, same density</span></div><div class="st"><b>2.37×</b><span>Stiffness ratio</span></div><div class="st"><b>36</b><span>Specimens in factorial plan</span></div></div>
+<div class="body"><div class="gal n6 "><figure class="f contain"><div class="ph"><img src="img/infill-levels.jpg" alt="Six nominal infill levels"></div><figcaption>Six nominal infill levels</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/compression-test.jpg" alt="Quasi-static compression on the UTM"></div><figcaption>Quasi-static compression on the UTM</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/modulus-graph.jpg" alt="Young’s modulus vs relative density, by build orientation"></div><figcaption>Young’s modulus vs relative density, by build orientation</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/gyroid-lattice.jpg" alt="Gyroid unit cell (nTop)"></div><figcaption>Gyroid unit cell (nTop)</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/perp-build.jpg" alt="Perpendicular build after test"></div><figcaption>Perpendicular build after test</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/para-build.jpg" alt="Parallel build after test"></div><figcaption>Parallel build after test</figcaption></figure></div><div class="txt"><div class="blk"><h3>Motivation</h3><p>I proposed the topic after finding no reliable property data for the 3D-printed prosthetic finger I was designing (see the prosthetic hand project).</p></div><div class="blk"><h3>Experimental design</h3><p>Planned as 6 infill levels (10–60%) × 2 orthogonal build orientations × 3 replicates, with all specimens printed on a common build plate to limit process variability. ASTM D695 on a Shimadzu AGX-V (50 kN), 1 mm/min crosshead, 0.2 mm nozzle and 0.1 mm layers.</p></div><div class="blk"><h3>Key findings</h3><p>Perpendicular builds stiffen far faster with density and fail in shear; parallel builds densify progressively. Log–log regression gives a markedly higher density exponent for perpendicular builds.</p></div><div class="blk"><h3>Limitations</h3><p>One material and topology, quasi-static loading only. Some zero-valued readings at lower infill were excluded from the averages and need further justification.</p></div><div class="blk"><h3>Recognition</h3><p>Minor project graded A+, supervised by Dr. Muralidharan S; presented at ICAME 2026, SRMIST. Not yet published.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="prosthetic-hand">
+<div class="wrap">
+<header class="ph-head"><div><h2>Prosthetic hand with finger adduction–abduction</h2><p class="lede">A low-cost hand that adds a small rotational degree of freedom at each finger base, so the fingers can spread and pinch laterally.</p></div><dl class="tb"><div><dt>Area</dt><dd>Biomechanical design</dd></div><div><dt>Role</dt><dd>Individual project, design and FEA</dd></div><div><dt>Tools</dt><dd>SolidWorks · ANSYS Mechanical</dd></div><div><dt>Year</dt><dd>Nov 2025</dd></div></dl></header>
+<div class="stats"><div class="st"><b>200 N</b><span>Simulated severe tip load</span></div><div class="st"><b>12.1 MPa</b><span>Peak stress, scaled to 20 N</span></div><div class="st"><b>≈ 1.9</b><span>Est. safety factor at 20 N</span></div></div>
+<div class="body"><div class="gal n3 "><figure class="f contain"><div class="ph"><img src="img/hand-assembly.jpg" alt="Multi-body SolidWorks assembly"></div><figcaption>Multi-body SolidWorks assembly</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/total-def.jpg" alt="Total deformation, 200 N case"></div><figcaption>Total deformation, 200 N case</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/max-stress.jpg" alt="Max. principal stress, 200 N case"></div><figcaption>Max. principal stress, 200 N case</figcaption></figure></div><div class="txt"><div class="blk"><h3>Mechanism</h3><p>Metacarpal revolute joints add abduction–adduction without changing the flexion chain; an oblique thumb axis enables opposition; tendon routing suits cable actuation.</p></div><div class="blk"><h3>Structural analysis</h3><p>Static FEA with Gibson–Ashby effective properties for 40–60% and solid PLA+. Stress peaks at the middle-segment fillet and joint boss (≈121 MPa at 200 N, above yield). Linear scaling to the 20 N daily-use target gives an estimated 12.1 MPa, so 60% infill was selected.</p></div><div class="blk"><h3>Status and limits</h3><p>The 20 N estimate assumes linear-elastic behaviour and unchanged joint and contact conditions; a dedicated 20 N run and physical testing are pending.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj" id="spherical-manipulator">
+<div class="wrap">
+<header class="ph-head"><div><h2>Spherical parallel manipulator</h2><p class="lede">A 3-DOF mechanism that orients a platform about a fixed centre, built for Kinematics and Dynamics of Machines under Dr. J. Daniel Glad Stephen.</p></div><dl class="tb"><div><dt>Area</dt><dd>Robotics and mechanisms</dd></div><div><dt>Role</dt><dd>Mechanism design, control, prototyping (team of 6)</dd></div><div><dt>Tools</dt><dd>SolidWorks · Arduino</dd></div><div><dt>Year</dt><dd>Apr 2025</dd></div></dl></header>
+<div class="stats"><div class="st"><b>3 DOF</b><span>Rotation about a fixed centre</span></div><div class="st"><b>MG996R</b><span>Servo actuators, 180°</span></div><div class="st"><b>PLA</b><span>Printed links and joints</span></div></div>
+<div class="body"><div class="gal n3 tall"><figure class="f contain"><div class="ph"><video src="img/spm-video.mp4" poster="img/spm-video-poster.jpg" controls="" playsinline="" preload="metadata" aria-label="Prototype in motion (video)"></video></div><figcaption>Prototype in motion (video)</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/spm-physical.jpg" alt="Printed prototype"></div><figcaption>Printed prototype</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/spm-cad.jpg" alt="CAD assembly"></div><figcaption>CAD assembly</figcaption></figure></div><div class="txt"><div class="blk"><h3>Actuation and control</h3><p>Coordinated linkages constrain the platform to pure rotation; MG996R servos driven by an Arduino Uno set its orientation.</p></div><div class="blk"><h3>My contribution</h3><p>Developed the mechanism, linkage geometry and gear transmission in SolidWorks, implemented Arduino-based servo actuation, and contributed to additive manufacturing, assembly and motion testing.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="robotic-arms">
+<div class="wrap">
+<header class="ph-head"><div><h2>Articulated robotic arms: two control setups</h2><p class="lede">Autonomous vision-guided pick-and-place on one desktop arm, and an interactive 3D operator interface on another.</p></div><dl class="tb"><div><dt>Area</dt><dd>Robotics and perception</dd></div><div><dt>Role</dt><dd>Mechanical, vision, embedded control</dd></div><div><dt>Tools</dt><dd>ESP32 · Python · YOLOv5n</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></header>
+<div class="stats"><div class="st"><b>150 mm</b><span>Calibrated workspace</span></div><div class="st"><b>8 N</b><span>FSR grip cutoff</span></div><div class="st"><b>45 FPS</b><span>Approx. inference, laptop GPU</span></div><div class="st"><b>400 ms</b><span>Command watchdog</span></div></div>
+<div class="body"><div class="gal n4 "><figure class="f cover"><div class="ph"><img src="img/vision-setup.jpg" alt="Setup 1: vision-guided test rig"></div><figcaption>Setup 1: vision-guided test rig</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/vision-detect.jpg" alt="Setup 1: YOLOv5n detection"></div><figcaption>Setup 1: YOLOv5n detection</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/armctrl-ui.jpg" alt="Setup 2: ARM//CTRL 3D interface"></div><figcaption>Setup 2: ARM//CTRL 3D interface</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/arm-physical.jpg" alt="Setup 2: six-servo arm"></div><figcaption>Setup 2: six-servo arm</figcaption></figure></div><div class="txt"><div class="blk"><h3>Setup 1 · My contribution</h3><p>Developed the mechanical system and hardware; collected and annotated 500+ training images and trained YOLOv5n; implemented Python and ESP32 control, bilinear interpolation over a 4 × 4 calibration grid, and force-limited gripping; ran pick-and-place tests.</p></div><div class="blk"><h3>Setup 1 · Outcome and limits</h3><p>Consistent pickup inside the calibrated grid, with reduced accuracy near the workspace boundary; wrong objects are rejected and the arm stays home.</p></div><div class="blk"><h3>Setup 2 · My contribution</h3><p>Developed the 3D browser interface, Python bridge and ESP32 firmware; implemented servo identification, 45–135° joint limits, e-stop, watchdog and teach-and-replay; handled hardware integration, gripper calibration and testing.</p></div><div class="blk"><h3>Setup 2 · Outcome and limits</h3><p>Functional checks passed. Displayed joint positions are commanded angles, not measured; the arm has no position sensors.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj" id="cartesian-arm">
+<div class="wrap">
+<header class="ph-head"><div><h2>String-driven Cartesian arm</h2><p class="lede">A gantry-style Cartesian arm whose axes are driven by strings wound on servo-driven spools instead of lead screws or belts.</p></div><dl class="tb"><div><dt>Area</dt><dd>Robotics and mechanisms</dd></div><div><dt>Role</dt><dd>Individual project, design and build</dd></div><div><dt>Tools</dt><dd>SolidWorks · MG995 and SG90 servos</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></header>
+<div class="stats"><div class="st"><b>15 × 15 × 12 cm</b><span>Working range</span></div><div class="st"><b>MG995</b><span>Servos, continuous 360° rotation</span></div><div class="st"><b>SG90</b><span>Gripper servo</span></div></div>
+<div class="body"><div class="gal n2 "><figure class="f contain grey"><div class="ph"><img src="img/cart-photo.jpg" alt="Built prototype"></div><figcaption>Built prototype</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/cart-cad.jpg" alt="SolidWorks assembly"></div><figcaption>SolidWorks assembly</figcaption></figure></div><div class="txt"><div class="blk"><h3>Mechanism</h3><p>Two columns carry a crossbeam and carriage; strings running over pulleys and wound on spools move the gripper through a 15 × 15 × 12 cm working range. 6.3 mm metal balls act as rolling elements in the moving joints to minimise friction.</p></div><div class="blk"><h3>Actuation</h3><p>MG995 servos run in continuous 360° rotation to wind and release the strings; an SG90 servo opens and closes the gripper.</p></div><div class="blk"><h3>My contribution</h3><p>Individual project: designed the gantry, spools and gripper in SolidWorks and built the working prototype.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="tesla-turbine">
+<div class="wrap">
+<header class="ph-head"><div><h2>3D-printed Tesla turbine</h2><p class="lede">A bladeless turbine that spins a stack of thin printed discs using flow from a 12 V diaphragm pump, driving a small DC generator.</p></div><dl class="tb"><div><dt>Area</dt><dd>Fluid machinery</dd></div><div><dt>Role</dt><dd>Individual project, design, build and test</dd></div><div><dt>Tools</dt><dd>SolidWorks · 3D printing · 12 V diaphragm pump</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl></header>
+<div class="stats"><div class="st"><b>6</b><span>Printed rotor discs</span></div><div class="st"><b>5.0 L/min</b><span>Pump flow, rated</span></div><div class="st"><b>8.25 bar</b><span>Pump pressure cutoff</span></div><div class="st"><b>12 V</b><span>Pump supply</span></div></div>
+<div class="body"><div class="gal n6 tall six"><figure class="f contain"><div class="ph"><video src="img/tesla-run.mp4" poster="img/tesla-run-poster.jpg" controls="" playsinline="" preload="metadata" aria-label="Turbine running (video)"></video></div><figcaption>Turbine running (video)</figcaption></figure><figure class="f contain"><div class="ph"><img src="img/tesla-cad.jpg" alt="SolidWorks assembly with generator"></div><figcaption>SolidWorks assembly with generator</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/tesla-discs.jpg" alt="Printed rotor discs and spacers"></div><figcaption>Printed rotor discs and spacers</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/tesla-housing.jpg" alt="Housing with tangential inlet"></div><figcaption>Housing with tangential inlet</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/tesla-outlet.jpg" alt="Conical outlet"></div><figcaption>Conical outlet</figcaption></figure><figure class="f cover"><div class="ph"><img src="img/tesla-pump.jpg" alt="Raingard RG-4647 diaphragm pump"></div><figcaption>Raingard RG-4647 diaphragm pump</figcaption></figure></div><div class="txt"><div class="blk"><h3>Principle</h3><p>Fluid entering tangentially drags on closely spaced smooth discs through viscous boundary-layer friction, turning the rotor without blades.</p></div><div class="blk"><h3>Design and build</h3><p>Six printed discs separated by thin spacers sit on a square shaft inside a printed housing with a tangential inlet. Flow spirals inward and leaves through a conical outlet, and the shaft drives a small DC generator at the top.</p></div><div class="blk"><h3>Drive</h3><p>A Raingard RG-4647 12 V diaphragm pump (rated 5.0 L/min, 8.25 bar cutoff) supplies the working fluid.</p></div><div class="blk"><h3>My contribution</h3><p>Individual project: designed the turbine in SolidWorks, 3D-printed the discs, spacers, housing and outlet, and assembled and ran it with the pump and generator.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj" id="ssd-cold-plate">
+<div class="wrap">
+<header class="ph-head"><div><h2>SSD cold plate: liquid cooling analysis</h2><p class="lede">Junction and case temperatures of a liquid-cooled SSD across four power levels with a 35 °C coolant inlet.</p></div><dl class="tb"><div><dt>Area</dt><dd>Thermal engineering</dd></div><div><dt>Role</dt><dd>Individual simulation study</dd></div><div><dt>Tools</dt><dd>ANSYS Icepak</dd></div><div><dt>Year</dt><dd>2025–26</dd></div></dl></header>
+<div class="stats"><div class="st"><b>25–50 W</b><span>Thermal design power</span></div><div class="st"><b>67.0 °C</b><span>Junction at 50 W</span></div><div class="st"><b>&lt; 0.1 °C</b><span>Case–junction ΔT</span></div></div>
+<div class="body"><div class="gal n1 "><figure class="f contain"><div class="ph"><img src="img/ssd-50w.jpg" alt="Junction temperature contour, 50 W"></div><figcaption>Junction temperature contour, 50 W</figcaption></figure></div><div class="txt"><figure class="f chartf"><div class="fig" id="ssdchart" role="img" aria-label="Case and junction temperature rise almost linearly from about 48 °C at 25 W to 67 °C at 50 W"><svg><line x1="44" x2="614" y1="194" y2="194" stroke="var(--rule)"></line><text x="36" y="198" text-anchor="end">45</text><line x1="44" x2="614" y1="161.20000000000002" y2="161.20000000000002" stroke="var(--rule)"></line><text x="36" y="165.20000000000002" text-anchor="end">50</text><line x1="44" x2="614" y1="128.39999999999998" y2="128.39999999999998" stroke="var(--rule)"></line><text x="36" y="132.39999999999998" text-anchor="end">55</text><line x1="44" x2="614" y1="95.60000000000001" y2="95.60000000000001" stroke="var(--rule)"></line><text x="36" y="99.60000000000001" text-anchor="end">60</text><line x1="44" x2="614" y1="62.800000000000004" y2="62.800000000000004" stroke="var(--rule)"></line><text x="36" y="66.80000000000001" text-anchor="end">65</text><line x1="44" x2="614" y1="30" y2="30" stroke="var(--rule)"></line><text x="36" y="34" text-anchor="end">70</text><text x="44" y="212" text-anchor="middle">25</text><text x="158" y="212" text-anchor="middle">30</text><text x="386" y="212" text-anchor="middle">40</text><text x="614" y="212" text-anchor="middle">50</text><polyline points="44,173.5984 158,148.67040000000003 386,99.7984 614,50.13919999999996" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"></polyline><polyline points="44,173.336 158,148.40799999999996 386,99.40479999999998 614,49.61439999999996" fill="none" stroke="var(--acc)" stroke-width="2.5"></polyline><circle cx="44" cy="173.336" r="4" fill="var(--acc)"></circle><circle cx="158" cy="148.40799999999996" r="4" fill="var(--acc)"></circle><circle cx="386" cy="99.40479999999998" r="4" fill="var(--acc)"></circle><circle cx="614" cy="49.61439999999996" r="4" fill="var(--acc)"></circle><text x="50" y="18" style="fill:var(--acc)">Junction</text><text x="130" y="18" style="fill:var(--ink)">Case (dashed)</text><text x="337" y="230" text-anchor="middle">Thermal design power (W)</text><text transform="translate(12 112) rotate(-90)" text-anchor="middle">°C</text></svg></div><figcaption>Case and junction temperature vs thermal design power</figcaption></figure><div class="blk"><h3>Study</h3><p>ANSYS Icepak analysis of liquid cooling, natural convection and radiation at 25, 30, 40 and 50 W.</p></div><div class="blk"><h3>Key findings</h3><p>Case and junction temperatures rose approximately linearly across the loads studied, with a junction-to-case difference below 0.1 °C. No physical validation yet.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+<section class="band proj alt" id="solar-defects">
+<div class="wrap">
+<header class="ph-head"><div><h2>Solar panel defect detection with YOLOv11</h2><p class="lede">Object detection of cracks, dust and cover damage on photovoltaic panels for drone-based inspection.</p></div><dl class="tb"><div><dt>Area</dt><dd>Applied machine learning</dd></div><div><dt>Role</dt><dd>ML, evaluation, numerical analysis (team)</dd></div><div><dt>Tools</dt><dd>YOLOv11 · Python</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></header>
+<div class="stats"><div class="st"><b>6,092</b><span>Labelled images</span></div><div class="st"><b>79.0%</b><span>mAP@50</span></div><div class="st"><b>80.9%</b><span>Precision</span></div><div class="st"><b>88.2%</b><span>Recall</span></div></div>
+<div class="body"><div class="txt"><div class="bars"><p class="bl">Average precision by class (AP@50)</p><div class="br"><span>Cover</span><div class="bt"><div style="width:71%"></div></div><b>71%</b></div><div class="br"><span>Crack</span><div class="bt"><div style="width:87%"></div></div><b>87%</b></div><div class="br"><span>Dust</span><div class="bt"><div style="width:86%"></div></div><b>86%</b></div><div class="br"><span>Normal</span><div class="bt"><div style="width:82%"></div></div><b>82%</b></div></div><div class="blk"><h3>Model</h3><p>Four classes, 640 px inputs, 100 epochs with transfer learning, augmentation and a 70/15/15 split.</p></div><div class="blk"><h3>Key findings</h3><p>Cracks scored highest (87% AP@50). Dust precision of 58% shows false positives to reduce next.</p></div><div class="blk"><h3>My contribution</h3><p>Contributed to dataset selection, preprocessing, augmentation, YOLOv11 training, hyperparameter selection and evaluation with confusion matrices and class metrics, plus numerical PV power-loss analysis and drone inspection simulations.</p></div></div></div>
+<a class="top" href="#projects">Back to project register</a>
+</div></section>
+
+<section class="band prof" id="profile">
+<div class="wrap">
+<h2>Profile</h2>
+<div class="prof-g">
+<div><h3>Education and credentials</h3><ul>
+<li>B.Tech, Mechanical Engineering<small>SRM Institute of Science and Technology, Kattankulathur · 2023–2027 · ABET-accredited · CGPA 9.06 / 10</small></li>
+<li>SOLIDWORKS certifications<small>CSWP, February 2026 · CSWA, August 2025</small></li>
+<li>ICAME 2026, SRMIST<small>First-author paper ICAME-M248 on Gibson–Ashby calibration of printed PLA gyroid lattices</small></li>
+<li>Internships<small>Fittons · Gradient Technologies (L&amp;T partner)</small></li>
+<li>Member, ASM (materials science society)</li>
+</ul></div>
+<div><h3>Competition record</h3><ul>
+<li>University Rover Challenge 2026<small>Finalist, 38 of 116 teams · Team RUDRA</small></li>
+<li>International Rover Challenge 2026<small>4th of 33 · Special Mission Award, Astrobiology Expedition</small></li>
+<li>International Rover Challenge 2025<small>5th · Special Mission Award, Reconnaissance and Delivery</small></li>
+<li>International Rover Challenge 2024<small>3rd</small></li>
+<li>SkyThrust Aerial Systems Innovators Challenge<small>Finalist, selected from nearly 100 teams for the offline final at IIT Hyderabad, 22 March 2025 · Team Halcyone</small></li>
+</ul></div>
+<div><h3>Tools and interests</h3><ul>
+<li>Design<small>SolidWorks, nTop</small></li>
+<li>Simulation<small>ANSYS Mechanical, Fluent, Icepak</small></li>
+<li>Programming and electronics<small>Python, C, Arduino, ESP32</small></li>
+<li>Manufacturing<small>3D printing, CNC-machined parts, laser cutting</small></li>
+<li>Research interests<small>Mechanical design and manufacturing, robotic mechanisms and actuation, additive manufacturing and architected materials</small></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="certificates">
+<div class="wrap">
+<h2 class="ch">Certificates</h2>
+<div class="certs">
+<figure class="cert"><img src="img/cert-cswp.jpg" alt="SOLIDWORKS Design Professional (CSWP) certificate for Kevin Sibi Mathew"><figcaption><b>Certified SOLIDWORKS Professional (CSWP)</b><span>Dassault Systèmes · 14 February 2026 · ID C-43FSNKZEL9</span></figcaption></figure>
+<figure class="cert"><img src="img/cert-cswa.jpg" alt="SOLIDWORKS Design Associate (CSWA) certificate for Kevin Sibi Mathew"><figcaption><b>Certified SOLIDWORKS Associate (CSWA)</b><span>Dassault Systèmes · 21 August 2025 · ID C-92FXKLWQGS</span></figcaption></figure>
+<figure class="cert"><img src="img/cert-icame.jpg" alt="ICAME 2026 certificate of presentation for Kevin Sibi Mathew"><figcaption><b>ICAME 2026 · Certificate of Presentation</b><span>Paper ICAME-M248: Experimental calibration of Gibson–Ashby constants for anisotropic FFF-printed PLA gyroid lattices in FEA · SRMIST with the University of Split · 18–20 March 2026</span></figcaption></figure>
+<figure class="cert"><img src="img/cert-skythrust.jpg" alt="SkyThrust Aerial Systems Innovators Challenge certificate for Kevin Sibi Mathew"><figcaption><b>SkyThrust: Aerial Systems Innovators Challenge</b><span>Finalist from nearly 100 teams · offline final at IIT Hyderabad with Unistring Tech Solutions · Team Halcyone · 22 March 2025</span></figcaption></figure>
+<figure class="cert"><img src="img/cert-hackathon.jpg" alt="Multi-Physics Simulation Hackathon 2026 certificate of participation"><figcaption><b>Multi-Physics Simulation Hackathon 2026</b><span>SRMIST Department of Mechanical Engineering · 20 April 2026 · Team of six, Heat and Mass Transfer and Finite Element Method courses</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<div><h2>Get in touch</h2><p>Applying for graduate study in mechanical design and manufacturing for 2027. Happy to share reports, CAD and data for any project here.</p></div>
+<div class="cta"><a class="btn" href="Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a></div>
+</div>
+</section>
+<footer>Kevin Sibi Mathew · Chennai, India · Rover figures are Team RUDRA, SRM work; my contributions are stated on each project.</footer>
+
+<script>
+{
+const s=document.querySelector('#ssdchart svg');
+if(s){
+const pts=[[25,48.11,48.15],[30,51.91,51.95],[40,59.36,59.42],[50,66.93,67.01]];
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const m={l:44,r:16,t:30,b:44};
+const x=t=>m.l+(t-25)/25*(W-m.l-m.r),y=v=>m.t+(70-v)/25*(H-m.t-m.b);
+let g='';
+for(const v of [45,50,55,60,65,70]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+for(const [t] of pts){g+=`<text x="${x(t)}" y="${H-m.b+18}" text-anchor="middle">${t}</text>`}
+const line=i=>pts.map(p=>`${x(p[0])},${y(p[i])}`).join(' ');
+g+=`<polyline points="${line(1)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+g+=`<polyline points="${line(2)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+g+=pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[2])}" r="4" fill="var(--acc)"/>`).join('');
+g+=`<text x="${m.l+6}" y="18" style="fill:var(--acc)">Junction</text><text x="${m.l+86}" y="18" style="fill:var(--ink)">Case (dashed)</text>`;
+g+=`<text x="${(W+m.l)/2}" y="${H-8}" text-anchor="middle">Thermal design power (W)</text>`;
+g+=`<text transform="translate(12 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">°C</text>`;
+s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+}
+</script>
+
+
+</body></html>

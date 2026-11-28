@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kevinsibimathew.github.io/sitemap.xml

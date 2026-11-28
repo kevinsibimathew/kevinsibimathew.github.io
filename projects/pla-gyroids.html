@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLA gyroid lattices: stiffness and orientation · Kevin Sibi Mathew</title>
+<meta name="description" content="How relative density and build orientation govern the compressive stiffness of fused filament fabrication (FFF) gyroids, tested against the Gibson–Ashby model. Presented at ICAME 2026 as first author.">
+<link rel="canonical" href="https://kevinsibimathew.github.io/projects/pla-gyroids.html">
+<meta name="theme-color" content="#1b1d22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PLA gyroid lattices: stiffness and orientation · Kevin Sibi Mathew">
+<meta property="og:description" content="How relative density and build orientation govern the compressive stiffness of fused filament fabrication (FFF) gyroids, tested against the Gibson–Ashby model. Presented at ICAME 2026 as first author.">
+<meta property="og:url" content="https://kevinsibimathew.github.io/projects/pla-gyroids.html">
+<meta property="og:image" content="https://kevinsibimathew.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../index.html#top" aria-label="Kevin Sibi Mathew, home"><span class="brand-mark" aria-hidden="true">KM</span><span>Kevin Sibi Mathew</span></a>
+<div class="nav-right"><button class="theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></button><nav aria-label="Main"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button><ul class="nav-links" id="nav-links"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#index">Index</a></li><li><a href="../index.html#profile">Profile</a></li><li><a href="../index.html#contact">Contact</a></li><li aria-hidden="true" class="nav-ind"></li></ul></nav></div>
+</div></header>
+<main id="main"><div class="wrap">
+<section class="case-hero">
+<a class="back" href="../index.html#work"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+<div class="case-top"><div><p class="kicker mono enter" style="--d:0ms"><b>S-05</b><span>Experimental mechanics · Mar–Apr 2026</span></p><h1 class="t-h2 enter" style="--d:60ms;font-size:clamp(2.25rem,5vw,4rem)">PLA gyroid lattices: stiffness and orientation</h1><p class="lede enter" style="--d:120ms;margin-top:20px">How relative density and build orientation govern the compressive stiffness of fused filament fabrication (FFF) gyroids, tested against the Gibson–Ashby model. Presented at ICAME 2026 as first author.</p></div>
+<div class="enter" style="--d:200ms"><dl class="tb"><dt>Area</dt><dd>Experimental mechanics</dd><dt>Role</dt><dd>Proposed topic; design, testing, analysis</dd><dt>Tools</dt><dd>nTop · Bambu Lab A1 · Shimadzu UTM · Python</dd><dt>Year</dt><dd>Mar–Apr 2026</dd></dl></div></div>
+<figure class="case-cover" style="--vt:vt-pla-gyroids"><img src="../assets/img/infill-levels.webp" width="1148" height="682" alt="Six nominal infill levels" loading="eager" fetchpriority="high" decoding="async"></figure>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>428.9 MPa</b><span>Perpendicular modulus, ρ*/ρs ≈ 0.59</span></div><div><b>181.1 MPa</b><span>Parallel modulus, same density</span></div><div><b>2.37×</b><span>Stiffness ratio</span></div><div><b>36</b><span>Specimens in factorial plan</span></div></div>
+</section>
+<section class="case-body"><h2>Motivation</h2><div class="txt"><p>I proposed the topic after finding no reliable property data for the 3D-printed prosthetic finger I was designing (see the prosthetic hand project).</p><div class="case-figs"><figure class="wide"><img src="../assets/img/compression-test.webp" width="574" height="764" alt="Quasi-static compression on the UTM" loading="lazy" decoding="async"></figure></div></div></section><section class="case-body"><h2>Experimental design</h2><div class="txt"><p>Planned as 6 infill levels (10–60%) × 2 orthogonal build orientations × 3 replicates, with all specimens printed on a common build plate to limit process variability. ASTM D695 on a Shimadzu AGX-V (50 kN), 1 mm/min crosshead, 0.2 mm nozzle and 0.1 mm layers.</p><div class="case-figs"><figure class="wide"><img src="../assets/img/modulus-graph.webp" width="1084" height="673" alt="Young’s modulus vs relative density, by build orientation" loading="lazy" decoding="async" class="fit"><span class="fig-label">Young’s modulus vs relative density, by build orientation</span></figure></div></div></section><section class="case-body"><h2>Key findings</h2><div class="txt"><p>Perpendicular builds stiffen far faster with density and fail in shear; parallel builds densify progressively. Log–log regression gives a markedly higher density exponent for perpendicular builds.</p><div class="case-figs"><figure class="wide"><img src="../assets/img/gyroid-lattice.webp" width="634" height="942" alt="Gyroid unit cell (nTop)" loading="lazy" decoding="async" class="fit"></figure></div></div></section><section class="case-body"><h2>Limitations</h2><div class="txt"><p>One material and topology, quasi-static loading only. Some zero-valued readings at lower infill were excluded from the averages and need further justification.</p><div class="case-figs"><figure class="wide"><img src="../assets/img/perp-build.webp" width="779" height="504" alt="Perpendicular build after test" loading="lazy" decoding="async" class="fit"></figure></div></div></section><section class="case-body"><h2>Recognition</h2><div class="txt"><p>Minor project graded A+, supervised by Dr. Muralidharan S; presented at ICAME 2026, SRMIST. Not yet published.</p><div class="case-figs"><figure class="wide"><img src="../assets/img/para-build.webp" width="768" height="499" alt="Parallel build after test" loading="lazy" decoding="async" class="fit"></figure></div></div></section>
+<nav class="next" aria-label="More case studies"><a href="biological-payload.html"><span class="mono">Previous case study</span><b>RUDRA biological payload, auger and sample cache</b></a><a href="cycloidal-gearbox.html" style="text-align:right"><span class="mono">Next case study</span><b>Cycloidal gearbox for a rover manipulator</b></a></nav>
+</div></main><footer class="foot"><div class="wrap"><span>Kevin Sibi Mathew · Chennai, India</span><span>Rover figures are Team RUDRA, SRM work; my part is stated on each project. <a href="../Kevin_Sibi_Mathew_CV.pdf">CV (PDF)</a></span></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
