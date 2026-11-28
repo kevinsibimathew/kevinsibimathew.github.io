@@ -15,6 +15,8 @@ const LABELLED = new Set(labelled);
 const EMAIL = 'Kevinspmathew@gmail.com';
 const ACCENT = '#f08a3c';
 const byId = Object.fromEntries(P.map((p, i) => [p.id, { ...p, i }]));
+/* path prefix to the site root: '' on the home page, '../' on case pages, '/' on the 404 page */
+let R = '';
 const num = i => `S-${String(i + 1).padStart(2, '0')}`;
 
 /* ---------- small helpers ---------- */
@@ -40,7 +42,7 @@ const Copy = () => <Icon d={<><rect x="5" y="5" width="8.5" height="8.5" rx="1.5
 
 const Img = ({ name, alt, cls = '', eager = false }) => {
   const [w, h] = DIMS[name] || [1200, 800];
-  return <img src={`/assets/img/${name}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className={cls || undefined} />;
+  return <img src={`${R}assets/img/${name}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className={cls || undefined} />;
 };
 
 /* Number-aware figure: CountUp for plain numeric values, text otherwise */
@@ -98,7 +100,7 @@ const ThemeToggle = () => {
 
 /* ---------- navigation (React Bits PillNav) ---------- */
 const Nav = ({ home }) => {
-  const base = home ? '' : '/';
+  const base = home ? '' : `${R}index.html`;
   const items = [
     { label: 'Work', href: `${base}#work` },
     { label: 'Index', href: `${base}#index` },
@@ -117,7 +119,7 @@ const Nav = ({ home }) => {
   return (
     <header className="nav rb-nav">
       <div className="wrap">
-        <a className="brand" href="/#top" aria-label="Kevin Sibi Mathew, home"><span className="brand-mark" aria-hidden="true">KM</span><span>Kevin Sibi Mathew</span></a>
+        <a className="brand" href={`${R}index.html#top`} aria-label="Kevin Sibi Mathew, home"><span className="brand-mark" aria-hidden="true">KM</span><span>Kevin Sibi Mathew</span></a>
         <div className="nav-right">
           <ThemeToggle />
           <PillNav items={items} activeHref={active ?? ''} defaultActiveIndex={-1} theme="dark" surface="glass" size="sm" layout="split" indicator="dot"
@@ -183,14 +185,14 @@ const Hero = () => (
         <p className="muted">Final-year B.Tech, SRM Institute of Science and Technology, Chennai. Applying for graduate study in mechanical design and manufacturing.</p>
         <div className="actions">
           <Magnet padding={40} magnetStrength={6} maxOffset={6} wrapperClassName="mag">
-            <a className="btn btn-primary" href="/Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener"><Down />Download CV</a>
+            <a className="btn btn-primary" href={`${R}Kevin_Sibi_Mathew_CV.pdf`} target="_blank" rel="noopener"><Down />Download CV</a>
           </Magnet>
           <CopyBtn id="copy-msg-hero" />
         </div>
       </div>
     </div>
     <Plate />
-    <p className="plate-note mono enter" style={{ '--d': '300ms' }}><span>Team RUDRA rover, field test. Marked: parts I designed.</span><a className="link" href="/projects/biological-payload.html">See the payload case study</a></p>
+    <p className="plate-note mono enter" style={{ '--d': '300ms' }}><span>Team RUDRA rover, field test. Marked: parts I designed.</span><a className="link" href={`${R}projects/biological-payload.html`}>See the payload case study</a></p>
     <div className="figs enter" style={{ '--d': '360ms' }}>
       <div><b><Figure v="9.06 / 10" /></b><span>CGPA, mechanical engineering</span></div>
       <div><b>CSWP</b><span>Certified SOLIDWORKS Professional</span></div>
@@ -208,7 +210,7 @@ const Work = () => (
         const p = byId[pid]; const f0 = p.figs[0];
         return (
           <SpotlightCard key={pid} className="case-spot" spotlightColor="rgba(240, 138, 60, 0.18)" intensity={0.18} spotlightSize={320} borderGlow={0.5} theme="dark">
-            <a className="case-card" href={`/projects/${pid}.html`} style={{ viewTransitionName: `vt-${pid}` }}>
+            <a className="case-card" href={`${R}projects/${pid}.html`} style={{ viewTransitionName: `vt-${pid}` }}>
               <div className="ph"><Img name={f0[0]} alt={f0[1]} cls={f0[2].includes('contain') ? 'fit' : ''} /></div>
               <div className="body">
                 <div className="meta mono"><span>{num(p.i)}</span><span>{p.area}</span><span>{p.year}</span></div>
@@ -246,10 +248,10 @@ const Index = () => {
       <div className="sec-head"><h2 className="t-h2">Project index</h2><p>{P.length} sheets, 2023–2026. Case studies open on their own page; the rest follow below.</p></div>
       <table className="index"><thead><tr><th scope="col">Sheet · project · area · year</th></tr></thead><tbody>
         {P.map((p, i) => {
-          const href = FLAG.includes(p.id) ? `/projects/${p.id}.html` : `#${p.id}`;
+          const href = FLAG.includes(p.id) ? `${R}projects/${p.id}.html` : `#${p.id}`;
           const pk = p.figs.find(f => f[2] !== 'video');
           return (
-            <tr key={p.id}><td><a href={href} data-peek={pk ? `/assets/img/${pk[0]}.webp` : undefined}>
+            <tr key={p.id}><td><a href={href} data-peek={pk ? `${R}assets/img/${pk[0]}.webp` : undefined}>
               <span className="no"><DecryptedText text={num(i)} animateOn="view" sequential speed={40} characters="0123456789" useOriginalCharsOnly={false} /></span>
               <span className="ti">{p.title}</span><span className="ar">{p.area}</span><span className="yr">{p.year}</span>
               <span className="ar-r" aria-hidden="true"><Arrow /></span>
@@ -265,7 +267,7 @@ const Index = () => {
 const FigureEl = ({ f, extra = '' }) => {
   const [name, alt, fit] = f;
   if (fit === 'video') return (
-    <figure className={`tall dark ${extra}`}><video src={`/assets/media/${name}.mp4`} poster={`/assets/img/${name}-poster.webp`} controls playsInline preload="none" aria-label={alt} /></figure>
+    <figure className={`tall dark ${extra}`}><video src={`${R}assets/media/${name}.mp4`} poster={`${R}assets/img/${name}-poster.webp`} controls playsInline preload="none" aria-label={alt} /></figure>
   );
   return (
     <figure className={extra.trim() || undefined}><Img name={name} alt={alt} cls={fit.includes('contain') ? 'fit' : ''} />{LABELLED.has(name) && <span className="fig-label">{alt}</span>}</figure>
@@ -385,14 +387,14 @@ const Contact = () => {
       </div>
       <div className="wrap contact-grid">
         <div><h2 className="t-h2">Get in touch</h2><a className="email link" href={`mailto:${EMAIL}`}>{EMAIL}</a><p className="lede">Applying for graduate study in mechanical design and manufacturing for 2027. Happy to share reports, CAD and data for any project here.</p></div>
-        <div><div className="actions"><CopyBtn primary id="copy-msg" /><a className="btn btn-ghost" href="/Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener"><Down />Download CV</a></div></div>
+        <div><div className="actions"><CopyBtn primary id="copy-msg" /><a className="btn btn-ghost" href={`${R}Kevin_Sibi_Mathew_CV.pdf`} target="_blank" rel="noopener"><Down />Download CV</a></div></div>
       </div>
     </section>
   );
 };
 
 const Footer = () => (
-  <footer className="foot"><div className="wrap"><span>Kevin Sibi Mathew · Chennai, India</span><span>Rover figures are Team RUDRA, SRM work; my part is stated on each project. UI components from React Bits. <a href="/Kevin_Sibi_Mathew_CV.pdf">CV (PDF)</a></span></div></footer>
+  <footer className="foot"><div className="wrap"><span>Kevin Sibi Mathew · Chennai, India</span><span>Rover figures are Team RUDRA, SRM work; my part is stated on each project. UI components from React Bits. <a href={`${R}Kevin_Sibi_Mathew_CV.pdf`}>CV (PDF)</a></span></div></footer>
 );
 
 /* ---------- case study ---------- */
@@ -404,7 +406,7 @@ const Case = ({ pid }) => {
   return (
     <div className="wrap">
       <section className="case-hero">
-        <a className="back" href="/#work"><Back />All work</a>
+        <a className="back" href={`${R}index.html#work`}><Back />All work</a>
         <div className="case-top">
           <div>
             <p className="kicker mono enter" style={{ '--d': '0ms' }}><b>{num(p.i)}</b><span>{p.area} · {p.year}</span></p>
@@ -427,18 +429,19 @@ const Case = ({ pid }) => {
         </Reveal>
       ))}
       <nav className="next" aria-label="More case studies">
-        <a href={`/projects/${pv.id}.html`}><span className="mono">Previous case study</span><b>{pv.title}</b></a>
-        <a href={`/projects/${nx.id}.html`} style={{ textAlign: 'right' }}><span className="mono">Next case study</span><b>{nx.title}</b></a>
+        <a href={`${R}projects/${pv.id}.html`}><span className="mono">Previous case study</span><b>{pv.title}</b></a>
+        <a href={`${R}projects/${nx.id}.html`} style={{ textAlign: 'right' }}><span className="mono">Next case study</span><b>{nx.title}</b></a>
       </nav>
     </div>
   );
 };
 
 const Lost = () => (
-  <div className="lost"><div className="wrap"><p className="t-hero">404</p><h1 className="t-h3" style={{ marginTop: 16 }}>This sheet is missing from the set.</h1><p className="lede" style={{ margin: '12px 0 28px' }}>The page you asked for is not here. The full drawing index is on the home page.</p><a className="btn btn-primary" href="/#index">Open the project index</a></div></div>
+  <div className="lost"><div className="wrap"><p className="t-hero">404</p><h1 className="t-h3" style={{ marginTop: 16 }}>This sheet is missing from the set.</h1><p className="lede" style={{ margin: '12px 0 28px' }}>The page you asked for is not here. The full drawing index is on the home page.</p><a className="btn btn-primary" href={`${R}index.html#index`}>Open the project index</a></div></div>
 );
 
-export default function App({ page }) {
+export default function App({ page, root = '' }) {
+  R = root;
   const home = page === 'home';
   return (<>
     <a className="skip" href="#main">Skip to content</a>
