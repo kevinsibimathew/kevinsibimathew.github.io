@@ -44,7 +44,9 @@ nav ul a:hover{color:var(--acc)}
 .hero h1{font-size:clamp(40px,6vw,68px)}
 .role{font-size:clamp(19px,2vw,23px);font-weight:500;margin-top:10px}
 .intro{margin-top:18px;max-width:62ch;font-size:17px;color:var(--mute)}
-.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--gold);color:#0b1a45 !important;font-weight:600;text-decoration:none;font-size:16px !important}
+.btn:hover{background:#f0cd6b}
+.links{align-items:center;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-weight:500}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--gold)}
 .hl div{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}
 .hl div:nth-child(odd){border-right:1px solid var(--rule)}
@@ -142,6 +144,7 @@ td:first-child a:hover{color:var(--acc);text-decoration:underline}
 .contact{background:#071233;color:#ffffff;border-top:4px solid var(--gold)}
 .contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .contact p{color:#b9c3dc;margin-top:10px;max-width:56ch}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .contact a{color:#f3cd5a;font-size:clamp(19px,2.4vw,26px);font-weight:600;overflow-wrap:anywhere}
 .contact a:hover{color:#ffffff}
 footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
@@ -160,7 +163,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <h1>Kevin Sibi Mathew</h1>
 <p class="role">Mechanical engineer: mechanism design, manufacturing and robotics</p>
 <p class="intro">Final-year B.Tech student in mechanical engineering at SRM Institute of Science and Technology, Chennai. I design, build and test mechanisms for Team RUDRA’s Mars rover, and study how printed lattice structures carry load.</p>
-<div class="links"><a href="#projects">See the projects</a><a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a></div>
+<div class="links"><a class="btn" href="Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a href="#projects">See the projects</a><a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a></div>
 </div>
 <div class="hl" aria-label="Highlights">
 <div><b>9.06 / 10</b><span>CGPA, mechanical engineering</span></div>
@@ -310,7 +313,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <section class="band contact" id="contact">
 <div class="wrap">
 <div><h2>Get in touch</h2><p>Applying for graduate study in mechanical design and manufacturing for 2027. Happy to share reports, CAD and data for any project here.</p></div>
-<a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a>
+<div class="cta"><a class="btn" href="Kevin_Sibi_Mathew_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a href="mailto:Kevinspmathew@gmail.com">Kevinspmathew@gmail.com</a></div>
 </div>
 </section>
 <footer>Kevin Sibi Mathew · Chennai, India · Rover figures are Team RUDRA, SRM work; my contributions are stated on each project.</footer>
