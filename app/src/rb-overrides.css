@@ -1,0 +1,45 @@
+/* React Bits components fitted to palette B, Archivo/Plex type and the 4px radius */
+.featured > .case-spot{grid-column:span 6;padding:0;border-radius:var(--r);background:transparent;--spotlight-card-surface:transparent;--spotlight-card-shadow:none;--spotlight-card-border:transparent;display:flex}
+.featured > .case-spot:first-child{grid-column:span 12}
+.featured > .case-spot > .case-card{grid-column:auto;flex:1;width:100%}
+.featured > .case-spot:first-child > .case-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.featured > .case-spot:first-child .ph{aspect-ratio:auto;height:100%;min-height:360px}
+.featured > .case-spot:first-child .body{padding:clamp(28px,4vw,48px);justify-content:center}
+.featured > .case-spot:not(:first-child) > .case-card{display:flex}
+.featured > .case-spot:not(:first-child) .ph{aspect-ratio:4/3;height:auto;min-height:0}
+.featured > .case-spot:not(:first-child) .body{padding:24px 24px 28px;justify-content:flex-start}
+@media (max-width:900px){.featured > .case-spot,.featured > .case-spot:first-child{grid-column:span 12}.featured > .case-spot:first-child > .case-card{grid-template-columns:minmax(0,1fr)}.featured > .case-spot:first-child .ph{min-height:0;aspect-ratio:16/10}}
+
+/* PillNav */
+.rb-nav .pill-nav{--pn-font:.9375rem;font-family:var(--font-body,inherit);font-weight:500}
+.rb-nav .nav-right{gap:10px}
+
+/* GlareHover frames the certificate sheets */
+.cert .glare-hover{display:block;width:100%;border:0}
+.cert .glare-hover .ph{border-radius:0}
+
+/* Magnet keeps the button inline */
+.actions .mag{display:inline-block}
+
+/* DotGrid sits behind the contact band */
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact-bg{position:absolute;inset:0;z-index:-1;opacity:.85;-webkit-mask:radial-gradient(120% 90% at 80% 50%,#000 30%,transparent 80%);mask:radial-gradient(120% 90% at 80% 50%,#000 30%,transparent 80%)}
+@media (prefers-reduced-motion:reduce){.contact-bg{display:none}}
+
+/* DecryptedText inherits the mono sheet number style */
+.index .no span{font:inherit;color:inherit}
+.sr-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rb-nav .pill-nav{
+  --pn-surface:color-mix(in oklch,var(--surface) 80%,transparent)!important;--pn-solid:var(--surface)!important;
+  --pn-edge:var(--border)!important;--pn-rim:transparent!important;--pn-shadow:none!important;
+  --pn-text:var(--text-2)!important;--pn-strong:var(--text)!important;
+  --pn-pill:var(--accent)!important;--pn-pill-ink:#16181c!important;--pn-pill-shadow:none!important;
+  --pn-dot:var(--accent)!important;--pn-ring:var(--accent)!important;--pn-row-hover:color-mix(in oklch,var(--text) 6%,transparent)!important;
+  --pn-tile:transparent!important;--pn-tile-rim:none!important}
+.rb-nav{overflow-x:clip}
+.figs b span,.specs b span{font:inherit;color:inherit;letter-spacing:inherit;margin:0;display:inline}
+/* hide the server-rendered name for the first frames so BlurText can take over without a flash; shown anyway after 1.2 s if scripts fail */
+.js .hero-pre{opacity:0;animation:heroShow 0s linear 1.2s forwards}
+@keyframes heroShow{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .hero-pre{opacity:1;animation:none}}
+figure.case-cover{margin-left:0;margin-right:0}

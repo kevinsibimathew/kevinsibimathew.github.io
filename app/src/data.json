@@ -1,0 +1,981 @@
+{
+ "projects": [
+  {
+   "id": "cycloidal-gearbox",
+   "title": "Cycloidal gearbox for a rover manipulator",
+   "area": "Mechanical transmission",
+   "year": "2023–24",
+   "role": "Design, build, test, integration",
+   "tools": "SolidWorks · CNC machining · 3D printing",
+   "lede": "A two-stage cycloidal drive for the shoulder and elbow of Team RUDRA’s 1.2 m, 6-DOF arm, deployed on the International Rover Challenge 2024 rover.",
+   "stats": [
+    [
+     "31:1",
+     "Two-stage reduction"
+    ],
+    [
+     "9.32 N·m",
+     "Rated motor torque (95 kgf·cm)"
+    ],
+    [
+     "1.2 m",
+     "Manipulator reach"
+    ],
+    [
+     "5 kg",
+     "Arm payload"
+    ]
+   ],
+   "figs": [
+    [
+     "cyclo-2024",
+     "31:1 two-stage cycloidal drive, exploded (IRC 2024)",
+     "contain"
+    ],
+    [
+     "arm-2024",
+     "IRC 2024 arm on the rover",
+     "contain"
+    ],
+    [
+     "cyclo-proto",
+     "Earlier 40:1 prototype with drive motor",
+     "cover"
+    ]
+   ],
+   "blocks": [
+    [
+     "My contribution",
+     "Developed the cycloidal profile, reduction ratio and torque calculations; performed SolidWorks modelling and material selection; coordinated CNC machining of the cycloidal discs; and assembled the gearbox with metal pins and a 3D-printed housing, refining tolerances."
+    ],
+    [
+     "Testing and integration",
+     "Conducted no-load, load and backlash testing, refined assembly tolerances, and integrated the gearbox into the rover manipulator, where it gave the joints a 0–270° range."
+    ],
+    [
+     "Outcome",
+     "Deployed on the IRC 2024 rover. The 2025 arm moved to belt-driven steppers for simpler assembly and maintenance."
+    ]
+   ]
+  },
+  {
+   "id": "biological-payload",
+   "title": "RUDRA biological payload, auger and sample cache",
+   "area": "Competition engineering",
+   "year": "2024–26",
+   "role": "Mechanical design, Biological Subsystems",
+   "tools": "SolidWorks · 3D printing",
+   "lede": "The soil-sampling arm, auger and sealed cache that collect, split and keep samples for Team RUDRA’s astrobiology missions.",
+   "stats": [
+    [
+     "40 cm",
+     "Auger length"
+    ],
+    [
+     "4th / 33",
+     "IRC 2026 overall"
+    ],
+    [
+     "2025 · 2026",
+     "IRC Special Mission Awards"
+    ]
+   ],
+   "figs": [
+    [
+     "soil-arm",
+     "Four-bar soil-sampling arm with auger",
+     "contain"
+    ],
+    [
+     "science-payload",
+     "Science payload funnels",
+     "contain"
+    ],
+    [
+     "sample-cache",
+     "Spring-sealed sample cache",
+     "contain"
+    ]
+   ],
+   "flow": [
+    "Auger",
+    "Four-bar arm",
+    "Turntable",
+    "4 funnels",
+    "Assays, cache"
+   ],
+   "blocks": [
+    [
+     "Design problem",
+     "Acquire soil while keeping the auger vertical on uneven terrain, split it for analysis, and keep a sealed, retrievable sample."
+    ],
+    [
+     "Mechanism",
+     "A linear actuator and four-bar linkage hold the auger upright; a turntable delivers soil to four funnels for spectroscopic and biochemical assays."
+    ],
+    [
+     "My contribution",
+     "Designed the soil auger, four-bar sampling arm and Bio Box mechanisms within the team-developed payload, and a deployable sample cache with a one-way, spring-loaded seal for retention and retrieval."
+    ],
+    [
+     "Recognition",
+     "IRC Special Mission Awards for Reconnaissance and Delivery (2025) and Astrobiology Expedition (2026)."
+    ]
+   ]
+  },
+  {
+   "id": "surface-sampler",
+   "title": "Surface sampler and sample cache",
+   "area": "Competition engineering",
+   "year": "2025",
+   "role": "Surface sampler and cache design",
+   "tools": "SolidWorks · 3D printing",
+   "lede": "Collecting regolith and rock samples without contamination for Team RUDRA’s European Rover Challenge 2025 science tasks, from a design review report.",
+   "stats": [
+    [
+     "2",
+     "Self-sealing cache boxes"
+    ],
+    [
+     "35 cm",
+     "Subsurface sampling depth"
+    ],
+    [
+     "3",
+     "Motors on the subsurface sampler"
+    ]
+   ],
+   "figs": [
+    [
+     "erc-scoop",
+     "Lead-screw scoop integrated into the BioArm",
+     "contain"
+    ],
+    [
+     "erc-cache",
+     "Cache box with double spring-loaded doors",
+     "contain"
+    ],
+    [
+     "erc-subsurface",
+     "Subsurface sampler with auger and depth scale",
+     "contain"
+    ],
+    [
+     "erc-soilcam",
+     "Soil-camera feed with YOLOv8 soil classification",
+     "cover"
+    ]
+   ],
+   "blocks": [
+    [
+     "Task",
+     "The Surface Sampling sub-task requires regolith and rock samples to be collected, stored without spillage or contamination, and weighed for analysis."
+    ],
+    [
+     "Surface sampler",
+     "A lead-screw-driven scoop on the BioArm lifts both loose regolith and solid rock fragments and deposits them into two dedicated cache boxes."
+    ],
+    [
+     "Sample cache",
+     "3D-printed boxes with double spring-loaded, self-sealing doors prevent spillage and contamination during handling; each has a weighing mechanism to record sample mass."
+    ],
+    [
+     "Subsurface sampler (team system)",
+     "Two DC motors drive the auger’s rotation and vertical feed to 35 cm, and a stepper indexes the disc carrying the cache box, with Raspberry Pi feedback, a depth scale and a pH probe. A base camera with YOLOv8 classifies soil types."
+    ],
+    [
+     "My contribution",
+     "Designed the lead-screw scoop surface sampler and the double spring-loaded cache boxes."
+    ]
+   ]
+  },
+  {
+   "id": "rover-integration",
+   "title": "RUDRA robotic arm and mechanical integration",
+   "area": "Competition engineering",
+   "year": "2025–26",
+   "role": "Design, integration, field testing",
+   "tools": "SolidWorks",
+   "lede": "Packaging and integrating the arm, science payload and electronics on the R25 rover, the only Indian team among the University Rover Challenge 2026 finalists.",
+   "stats": [
+    [
+     "38 / 116",
+     "URC 2026 finalists (team)"
+    ],
+    [
+     "85.6 / 100",
+     "Team SAR score, URC 2026"
+    ],
+    [
+     "8 / 8",
+     "Arm subsystem score"
+    ]
+   ],
+   "figs": [
+    [
+     "arm-2025",
+     "6-DOF robotic arm system (2025)",
+     "contain"
+    ],
+    [
+     "wrist-2025",
+     "Belt-driven bevel-differential wrist",
+     "contain"
+    ],
+    [
+     "gripper-2025",
+     "Lead-screw gripper",
+     "contain"
+    ],
+    [
+     "r25-cad",
+     "R25 rover CAD with the arm mounted",
+     "contain"
+    ],
+    [
+     "field-test2",
+     "Field testing",
+     "cover"
+    ]
+   ],
+   "blocks": [
+    [
+     "Rover",
+     "Independent four-wheel drive with adaptive suspension; ball-screw actuators vary ground clearance from 60 to 300 mm."
+    ],
+    [
+     "Arm and actuation",
+     "6-DOF arm with belt-driven steppers, worm-geared shoulder and elbow, a bevel-differential wrist and a lead-screw gripper with TPU claws."
+    ],
+    [
+     "My contribution",
+     "Designed mechanical mounts and subsystem packaging, assembled the robotic arm, integrated scientific payloads and electrical components, and coordinated cable routing and mechanical–electrical interfaces."
+    ],
+    [
+     "Testing and refinement",
+     "Field testing, subsystem troubleshooting and iterative design changes to improve integration and operational reliability."
+    ]
+   ]
+  },
+  {
+   "id": "pla-gyroids",
+   "title": "PLA gyroid lattices: stiffness and orientation",
+   "area": "Experimental mechanics",
+   "year": "Mar–Apr 2026",
+   "role": "Proposed topic; design, testing, analysis",
+   "tools": "nTop · Bambu Lab A1 · Shimadzu UTM · Python",
+   "lede": "How relative density and build orientation govern the compressive stiffness of fused filament fabrication (FFF) gyroids, tested against the Gibson–Ashby model. Presented at ICAME 2026 as first author.",
+   "stats": [
+    [
+     "428.9 MPa",
+     "Perpendicular modulus, ρ*/ρs ≈ 0.59"
+    ],
+    [
+     "181.1 MPa",
+     "Parallel modulus, same density"
+    ],
+    [
+     "2.37×",
+     "Stiffness ratio"
+    ],
+    [
+     "36",
+     "Specimens in factorial plan"
+    ]
+   ],
+   "figs": [
+    [
+     "infill-levels",
+     "Six nominal infill levels",
+     "contain"
+    ],
+    [
+     "compression-test",
+     "Quasi-static compression on the UTM",
+     "cover"
+    ],
+    [
+     "modulus-graph",
+     "Young’s modulus vs relative density, by build orientation",
+     "contain"
+    ],
+    [
+     "gyroid-lattice",
+     "Gyroid unit cell (nTop)",
+     "contain"
+    ],
+    [
+     "perp-build",
+     "Perpendicular build after test",
+     "contain"
+    ],
+    [
+     "para-build",
+     "Parallel build after test",
+     "contain"
+    ]
+   ],
+   "blocks": [
+    [
+     "Motivation",
+     "I proposed the topic after finding no reliable property data for the 3D-printed prosthetic finger I was designing (see the prosthetic hand project)."
+    ],
+    [
+     "Experimental design",
+     "Planned as 6 infill levels (10–60%) × 2 orthogonal build orientations × 3 replicates, with all specimens printed on a common build plate to limit process variability. ASTM D695 on a Shimadzu AGX-V (50 kN), 1 mm/min crosshead, 0.2 mm nozzle and 0.1 mm layers."
+    ],
+    [
+     "Key findings",
+     "Perpendicular builds stiffen far faster with density and fail in shear; parallel builds densify progressively. Log–log regression gives a markedly higher density exponent for perpendicular builds."
+    ],
+    [
+     "Limitations",
+     "One material and topology, quasi-static loading only. Some zero-valued readings at lower infill were excluded from the averages and need further justification."
+    ],
+    [
+     "Recognition",
+     "Minor project graded A+, supervised by Dr. Muralidharan S; presented at ICAME 2026, SRMIST. Not yet published."
+    ]
+   ]
+  },
+  {
+   "id": "prosthetic-hand",
+   "title": "Prosthetic hand with finger adduction–abduction",
+   "area": "Biomechanical design",
+   "year": "Nov 2025",
+   "role": "Individual project, design and FEA",
+   "tools": "SolidWorks · ANSYS Mechanical",
+   "lede": "A low-cost hand that adds a small rotational degree of freedom at each finger base, so the fingers can spread and pinch laterally.",
+   "stats": [
+    [
+     "200 N",
+     "Simulated severe tip load"
+    ],
+    [
+     "12.1 MPa",
+     "Peak stress, scaled to 20 N"
+    ],
+    [
+     "≈ 1.9",
+     "Est. safety factor at 20 N"
+    ]
+   ],
+   "figs": [
+    [
+     "hand-assembly",
+     "Multi-body SolidWorks assembly",
+     "contain"
+    ],
+    [
+     "total-def",
+     "Total deformation, 200 N case",
+     "contain"
+    ],
+    [
+     "max-stress",
+     "Max. principal stress, 200 N case",
+     "contain"
+    ]
+   ],
+   "blocks": [
+    [
+     "Mechanism",
+     "Metacarpal revolute joints add abduction–adduction without changing the flexion chain; an oblique thumb axis enables opposition; tendon routing suits cable actuation."
+    ],
+    [
+     "Structural analysis",
+     "Static FEA with Gibson–Ashby effective properties for 40–60% and solid PLA+. Stress peaks at the middle-segment fillet and joint boss (≈121 MPa at 200 N, above yield). Linear scaling to the 20 N daily-use target gives an estimated 12.1 MPa, so 60% infill was selected."
+    ],
+    [
+     "Status and limits",
+     "The 20 N estimate assumes linear-elastic behaviour and unchanged joint and contact conditions; a dedicated 20 N run and physical testing are pending."
+    ]
+   ]
+  },
+  {
+   "id": "spherical-manipulator",
+   "title": "Spherical parallel manipulator",
+   "area": "Robotics and mechanisms",
+   "year": "Apr 2025",
+   "role": "Mechanism design, control, prototyping (team of 6)",
+   "tools": "SolidWorks · Arduino",
+   "lede": "A 3-DOF mechanism that orients a platform about a fixed centre, built for Kinematics and Dynamics of Machines under Dr. J. Daniel Glad Stephen.",
+   "stats": [
+    [
+     "3 DOF",
+     "Rotation about a fixed centre"
+    ],
+    [
+     "MG996R",
+     "Servo actuators, 180°"
+    ],
+    [
+     "PLA",
+     "Printed links and joints"
+    ]
+   ],
+   "figs": [
+    [
+     "spm-video",
+     "Prototype in motion (video)",
+     "video"
+    ],
+    [
+     "spm-physical",
+     "Printed prototype",
+     "contain"
+    ],
+    [
+     "spm-cad",
+     "CAD assembly",
+     "contain"
+    ]
+   ],
+   "galcls": "tall",
+   "blocks": [
+    [
+     "Actuation and control",
+     "Coordinated linkages constrain the platform to pure rotation; MG996R servos driven by an Arduino Uno set its orientation."
+    ],
+    [
+     "My contribution",
+     "Developed the mechanism, linkage geometry and gear transmission in SolidWorks, implemented Arduino-based servo actuation, and contributed to additive manufacturing, assembly and motion testing."
+    ]
+   ]
+  },
+  {
+   "id": "robotic-arms",
+   "title": "Articulated robotic arms: two control setups",
+   "area": "Robotics and perception",
+   "year": "2026",
+   "role": "Mechanical, vision, embedded control",
+   "tools": "ESP32 · Python · YOLOv5n",
+   "lede": "Autonomous vision-guided pick-and-place on one desktop arm, and an interactive 3D operator interface on another.",
+   "stats": [
+    [
+     "150 mm",
+     "Calibrated workspace"
+    ],
+    [
+     "8 N",
+     "FSR grip cutoff"
+    ],
+    [
+     "45 FPS",
+     "Approx. inference, laptop GPU"
+    ],
+    [
+     "400 ms",
+     "Command watchdog"
+    ]
+   ],
+   "figs": [
+    [
+     "vision-setup",
+     "Setup 1: vision-guided test rig",
+     "cover"
+    ],
+    [
+     "vision-detect",
+     "Setup 1: YOLOv5n detection",
+     "cover"
+    ],
+    [
+     "armctrl-ui",
+     "Setup 2: ARM//CTRL 3D interface",
+     "cover"
+    ],
+    [
+     "arm-physical",
+     "Setup 2: six-servo arm",
+     "cover"
+    ]
+   ],
+   "blocks": [
+    [
+     "Setup 1 · My contribution",
+     "Developed the mechanical system and hardware; collected and annotated 500+ training images and trained YOLOv5n; implemented Python and ESP32 control, bilinear interpolation over a 4 × 4 calibration grid, and force-limited gripping; ran pick-and-place tests."
+    ],
+    [
+     "Setup 1 · Outcome and limits",
+     "Consistent pickup inside the calibrated grid, with reduced accuracy near the workspace boundary; wrong objects are rejected and the arm stays home."
+    ],
+    [
+     "Setup 2 · My contribution",
+     "Developed the 3D browser interface, Python bridge and ESP32 firmware; implemented servo identification, 45–135° joint limits, e-stop, watchdog and teach-and-replay; handled hardware integration, gripper calibration and testing."
+    ],
+    [
+     "Setup 2 · Outcome and limits",
+     "Functional checks passed. Displayed joint positions are commanded angles, not measured; the arm has no position sensors."
+    ]
+   ]
+  },
+  {
+   "id": "cartesian-arm",
+   "title": "String-driven Cartesian arm",
+   "area": "Robotics and mechanisms",
+   "year": "2026",
+   "role": "Individual project, design and build",
+   "tools": "SolidWorks · MG995 and SG90 servos",
+   "lede": "A gantry-style Cartesian arm whose axes are driven by strings wound on servo-driven spools instead of lead screws or belts.",
+   "stats": [
+    [
+     "15 × 15 × 12 cm",
+     "Working range"
+    ],
+    [
+     "MG995",
+     "Servos, continuous 360° rotation"
+    ],
+    [
+     "SG90",
+     "Gripper servo"
+    ]
+   ],
+   "figs": [
+    [
+     "cart-photo",
+     "Built prototype",
+     "contain grey"
+    ],
+    [
+     "cart-cad",
+     "SolidWorks assembly",
+     "contain"
+    ]
+   ],
+   "blocks": [
+    [
+     "Mechanism",
+     "Two columns carry a crossbeam and carriage; strings running over pulleys and wound on spools move the gripper through a 15 × 15 × 12 cm working range. 6.3 mm metal balls act as rolling elements in the moving joints to minimise friction."
+    ],
+    [
+     "Actuation",
+     "MG995 servos run in continuous 360° rotation to wind and release the strings; an SG90 servo opens and closes the gripper."
+    ],
+    [
+     "My contribution",
+     "Individual project: designed the gantry, spools and gripper in SolidWorks and built the working prototype."
+    ]
+   ]
+  },
+  {
+   "id": "tesla-turbine",
+   "title": "3D-printed Tesla turbine",
+   "area": "Fluid machinery",
+   "year": "2025",
+   "role": "Individual project, design, build and test",
+   "tools": "SolidWorks · 3D printing · 12 V diaphragm pump",
+   "lede": "A bladeless turbine that spins a stack of thin printed discs using flow from a 12 V diaphragm pump, driving a small DC generator.",
+   "stats": [
+    [
+     "6",
+     "Printed rotor discs"
+    ],
+    [
+     "5.0 L/min",
+     "Pump flow, rated"
+    ],
+    [
+     "8.25 bar",
+     "Pump pressure cutoff"
+    ],
+    [
+     "12 V",
+     "Pump supply"
+    ]
+   ],
+   "figs": [
+    [
+     "tesla-run",
+     "Turbine running (video)",
+     "video"
+    ],
+    [
+     "tesla-cad",
+     "SolidWorks assembly with generator",
+     "contain"
+    ],
+    [
+     "tesla-discs",
+     "Printed rotor discs and spacers",
+     "cover"
+    ],
+    [
+     "tesla-housing",
+     "Housing with tangential inlet",
+     "cover"
+    ],
+    [
+     "tesla-outlet",
+     "Conical outlet",
+     "cover"
+    ],
+    [
+     "tesla-pump",
+     "Raingard RG-4647 diaphragm pump",
+     "cover"
+    ]
+   ],
+   "galcls": "tall six",
+   "blocks": [
+    [
+     "Principle",
+     "Fluid entering tangentially drags on closely spaced smooth discs through viscous boundary-layer friction, turning the rotor without blades."
+    ],
+    [
+     "Design and build",
+     "Six printed discs separated by thin spacers sit on a square shaft inside a printed housing with a tangential inlet. Flow spirals inward and leaves through a conical outlet, and the shaft drives a small DC generator at the top."
+    ],
+    [
+     "Drive",
+     "A Raingard RG-4647 12 V diaphragm pump (rated 5.0 L/min, 8.25 bar cutoff) supplies the working fluid."
+    ],
+    [
+     "My contribution",
+     "Individual project: designed the turbine in SolidWorks, 3D-printed the discs, spacers, housing and outlet, and assembled and ran it with the pump and generator."
+    ]
+   ]
+  },
+  {
+   "id": "ssd-cold-plate",
+   "title": "SSD cold plate: liquid cooling analysis",
+   "area": "Thermal engineering",
+   "year": "2025–26",
+   "role": "Individual simulation study",
+   "tools": "ANSYS Icepak",
+   "lede": "Junction and case temperatures of a liquid-cooled SSD across four power levels with a 35 °C coolant inlet.",
+   "stats": [
+    [
+     "25–50 W",
+     "Thermal design power"
+    ],
+    [
+     "67.0 °C",
+     "Junction at 50 W"
+    ],
+    [
+     "< 0.1 °C",
+     "Case–junction ΔT"
+    ]
+   ],
+   "figs": [
+    [
+     "ssd-50w",
+     "Junction temperature contour, 50 W",
+     "contain"
+    ]
+   ],
+   "chart": true,
+   "blocks": [
+    [
+     "Study",
+     "ANSYS Icepak analysis of liquid cooling, natural convection and radiation at 25, 30, 40 and 50 W."
+    ],
+    [
+     "Key findings",
+     "Case and junction temperatures rose approximately linearly across the loads studied, with a junction-to-case difference below 0.1 °C. No physical validation yet."
+    ]
+   ]
+  },
+  {
+   "id": "solar-defects",
+   "title": "Solar panel defect detection with YOLOv11",
+   "area": "Applied machine learning",
+   "year": "2026",
+   "role": "ML, evaluation, numerical analysis (team)",
+   "tools": "YOLOv11 · Python",
+   "lede": "Object detection of cracks, dust and cover damage on photovoltaic panels for drone-based inspection.",
+   "stats": [
+    [
+     "6,092",
+     "Labelled images"
+    ],
+    [
+     "79.0%",
+     "mAP@50"
+    ],
+    [
+     "80.9%",
+     "Precision"
+    ],
+    [
+     "88.2%",
+     "Recall"
+    ]
+   ],
+   "figs": [],
+   "bars": [
+    [
+     "Cover",
+     71
+    ],
+    [
+     "Crack",
+     87
+    ],
+    [
+     "Dust",
+     86
+    ],
+    [
+     "Normal",
+     82
+    ]
+   ],
+   "blocks": [
+    [
+     "Model",
+     "Four classes, 640 px inputs, 100 epochs with transfer learning, augmentation and a 70/15/15 split."
+    ],
+    [
+     "Key findings",
+     "Cracks scored highest (87% AP@50). Dust precision of 58% shows false positives to reduce next."
+    ],
+    [
+     "My contribution",
+     "Contributed to dataset selection, preprocessing, augmentation, YOLOv11 training, hyperparameter selection and evaluation with confusion matrices and class metrics, plus numerical PV power-loss analysis and drone inspection simulations."
+    ]
+   ]
+  }
+ ],
+ "dims": {
+  "arm-2024": [
+   1080,
+   1080
+  ],
+  "arm-2025": [
+   937,
+   487
+  ],
+  "arm-physical": [
+   650,
+   731
+  ],
+  "armctrl-ui": [
+   1136,
+   638
+  ],
+  "cart-cad": [
+   822,
+   726
+  ],
+  "cart-photo": [
+   1400,
+   839
+  ],
+  "cert-cswa": [
+   1100,
+   778
+  ],
+  "cert-cswp": [
+   1100,
+   778
+  ],
+  "cert-hackathon": [
+   892,
+   633
+  ],
+  "cert-icame": [
+   1100,
+   778
+  ],
+  "cert-skythrust": [
+   1100,
+   777
+  ],
+  "compression-test": [
+   574,
+   764
+  ],
+  "cyclo-2024": [
+   1280,
+   1024
+  ],
+  "cyclo-proto": [
+   921,
+   635
+  ],
+  "erc-cache": [
+   352,
+   325
+  ],
+  "erc-scoop": [
+   718,
+   569
+  ],
+  "erc-soilcam": [
+   256,
+   192
+  ],
+  "erc-subsurface": [
+   272,
+   724
+  ],
+  "field-test2": [
+   1200,
+   800
+  ],
+  "gripper-2025": [
+   218,
+   303
+  ],
+  "gyroid-lattice": [
+   634,
+   942
+  ],
+  "hand-assembly": [
+   812,
+   632
+  ],
+  "infill-levels": [
+   1148,
+   682
+  ],
+  "max-stress": [
+   1270,
+   669
+  ],
+  "modulus-graph": [
+   1084,
+   673
+  ],
+  "para-build": [
+   768,
+   499
+  ],
+  "perp-build": [
+   779,
+   504
+  ],
+  "r25-cad": [
+   1139,
+   815
+  ],
+  "rudra-field": [
+   1200,
+   800
+  ],
+  "sample-cache": [
+   301,
+   356
+  ],
+  "science-payload": [
+   199,
+   223
+  ],
+  "soil-arm": [
+   302,
+   253
+  ],
+  "spm-cad": [
+   682,
+   597
+  ],
+  "spm-physical": [
+   450,
+   601
+  ],
+  "spm-video-poster": [
+   480,
+   853
+  ],
+  "ssd-50w": [
+   1459,
+   713
+  ],
+  "tesla-cad": [
+   420,
+   779
+  ],
+  "tesla-discs": [
+   675,
+   1200
+  ],
+  "tesla-housing": [
+   675,
+   1200
+  ],
+  "tesla-outlet": [
+   675,
+   1200
+  ],
+  "tesla-pump": [
+   675,
+   1200
+  ],
+  "tesla-run-poster": [
+   478,
+   850
+  ],
+  "total-def": [
+   1028,
+   466
+  ],
+  "vision-detect": [
+   566,
+   321
+  ],
+  "vision-setup": [
+   497,
+   519
+  ],
+  "wrist-2025": [
+   463,
+   269
+  ]
+ },
+ "certs": [
+  {
+   "img": "cert-cswp",
+   "alt": "SOLIDWORKS Design Professional (CSWP) certificate for Kevin Sibi Mathew",
+   "title": "Certified SOLIDWORKS Professional (CSWP)",
+   "sub": "Dassault Systèmes · 14 February 2026 · ID C-43FSNKZEL9"
+  },
+  {
+   "img": "cert-cswa",
+   "alt": "SOLIDWORKS Design Associate (CSWA) certificate for Kevin Sibi Mathew",
+   "title": "Certified SOLIDWORKS Associate (CSWA)",
+   "sub": "Dassault Systèmes · 21 August 2025 · ID C-92FXKLWQGS"
+  },
+  {
+   "img": "cert-icame",
+   "alt": "ICAME 2026 certificate of presentation for Kevin Sibi Mathew",
+   "title": "ICAME 2026 · Certificate of Presentation",
+   "sub": "Paper ICAME-M248: Experimental calibration of Gibson–Ashby constants for anisotropic FFF-printed PLA gyroid lattices in FEA · SRMIST with the University of Split · 18–20 March 2026"
+  },
+  {
+   "img": "cert-skythrust",
+   "alt": "SkyThrust Aerial Systems Innovators Challenge certificate for Kevin Sibi Mathew",
+   "title": "SkyThrust: Aerial Systems Innovators Challenge",
+   "sub": "Finalist from nearly 100 teams · offline final at IIT Hyderabad with Unistring Tech Solutions · Team Halcyone · 22 March 2025"
+  },
+  {
+   "img": "cert-hackathon",
+   "alt": "Multi-Physics Simulation Hackathon 2026 certificate of participation",
+   "title": "Multi-Physics Simulation Hackathon 2026",
+   "sub": "SRMIST Department of Mechanical Engineering · 20 April 2026 · Team of six, Heat and Mass Transfer and Finite Element Method courses"
+  }
+ ],
+ "flag": [
+  "cycloidal-gearbox",
+  "biological-payload",
+  "pla-gyroids"
+ ],
+ "caseExtra": {
+  "cycloidal-gearbox": [
+   [
+    "Estimated output",
+    "With a 31:1 reduction, the 9.32 N·m motor and an assumed 60% efficiency, the drive delivers an estimated 173 N·m at the output."
+   ]
+  ]
+ },
+ "labelled": [
+  "modulus-graph",
+  "total-def",
+  "max-stress",
+  "ssd-50w",
+  "infill-levels"
+ ]
+}
