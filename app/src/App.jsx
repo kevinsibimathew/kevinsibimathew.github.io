@@ -1,6 +1,6 @@
 import { Fragment, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import data from './data.json';
-import BlurText from './rb/BlurText.jsx';
+import TechText from './rb/TechText.jsx';
 import CountUp from './rb/CountUp.jsx';
 import DecryptedText from './rb/DecryptedText.jsx';
 import SpotlightCard from './rb/SpotlightCard.jsx';
@@ -161,14 +161,36 @@ const Plate = () => {
   );
 };
 
+/* Hero name: React Bits TechText, one canvas per line so both lines share one size.
+   The server renders plain text; the canvases take over after hydration. */
+const useAccent = () => {
+  const [accent, setAccent] = useState(ACCENT);
+  useEffect(() => {
+    const read = () => setAccent(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || ACCENT);
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+  return accent;
+};
+
 const HeroTitle = () => {
-  const reduce = useReducedMotion();
   const [mounted, setMounted] = useState(false);
+  const accent = useAccent();
   useEffect(() => setMounted(true), []);
-  if (!mounted || reduce) return <h1 className={`t-hero${mounted ? '' : ' hero-pre'}`}>Kevin Sibi Mathew</h1>;
+  if (!mounted) return <h1 className="t-hero hero-pre">Kevin Sibi Mathew</h1>;
   return (
-    <h1 className="t-hero" aria-label="Kevin Sibi Mathew">
-      <span aria-hidden="true"><BlurText text="Kevin Sibi Mathew" animateBy="words" direction="bottom" delay={90} stepDuration={0.32} blur={8} distance={18} trigger="mount" /></span>
+    <h1 className="t-hero tech-hero">
+      <span className="sr-only">Kevin Sibi Mathew</span>
+      {['Kevin Sibi', 'Mathew'].map((line, i) => (
+        <span className="tech-line" aria-hidden="true" key={line}>
+          <TechText text={line} fontFamily='"Archivo", sans-serif' fontWeight={700} fontSize={200} letterSpacing={-0.035}
+            align="left" accentColor={accent} reveal="letter" dashLength={4} dashGap={2} strokeWidth={1.25}
+            specks={8} guides bounce={0.4} clickKick draggable sweep={false}
+            intro="metrics" introDuration={1.4 + i * 0.25} />
+        </span>
+      ))}
     </h1>
   );
 };
